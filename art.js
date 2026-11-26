@@ -1,8 +1,8 @@
 /* A source-linked research route map. No ambient motion. */
-import {transit,mobileMapSize} from './theme-transit.js?v=20261023-2';
+import {transit,mobileMapSize} from './theme-transit.js?v=20261126';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function createWork(records,{onSelect,onHover,onCount}){
- const ordered=records.filter(r=>r.countedAsReuse).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.id.localeCompare(b.id));
+ const ordered=records.filter(r=>r.countedAsReuse).sort((a,b)=>(a.date||a.dateMonth||'9999').localeCompare(b.date||b.dateMonth||'9999')||a.id.localeCompare(b.id));
  const designs=[{id:'underground',label:'Underground',render:transit}];
  const canvas=document.querySelector('#sculpture');canvas.hidden=true;const stage=document.querySelector('#flat-art');stage.hidden=false;stage.removeAttribute('aria-hidden');stage.classList.add('theme-stage');
  const mobileQuery=window.matchMedia('(max-width:600px), (max-height:500px) and (max-width:950px)');

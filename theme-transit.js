@@ -18,7 +18,7 @@ export function transit(records, h = {}) {
     const type = (category.includes('adaptation') || category.includes('influence')) ? 'adaptation' : category.includes('integration') ? 'integration' : 'evaluation';
     groups[type].push(r);
   });
-  Object.values(groups).forEach(xs => xs.sort((a,b) => (a.date || '9999').localeCompare(b.date || '9999') || a.id.localeCompare(b.id)));
+  Object.values(groups).forEach(xs => xs.sort((a,b) => (a.date || a.dateMonth || '9999').localeCompare(b.date || b.dateMonth || '9999') || a.id.localeCompare(b.id)));
 
   if (h.mobile) {
     // The same routes are arranged vertically on a phone. Text stays 16 CSS px
@@ -30,7 +30,10 @@ export function transit(records, h = {}) {
     const mobileNames = name => ({
       'Guardian Layer · Custodian':['Guardian Layer','Custodian'],
       'Browser-local de-identification':['Browser-local','de-identification'],
-      'AegisVox · Oracle Health AI':['AegisVox','Oracle Health AI']
+      'AegisVox · Oracle Health AI':['AegisVox','Oracle Health AI'],
+      'Health Transformation Lab':['Health','Transformation Lab'],
+      'pii-sanitizer / Scrubber':['pii-sanitizer','/ Scrubber'],
+      'Multi-Tier Edge Triage':['Multi-Tier','Edge Triage']
     }[name] || [name]);
     const mobileStation = (r,type,x,y) => {
       const lines = mobileNames(r.display?.shortName || r.name);
@@ -41,7 +44,7 @@ export function transit(records, h = {}) {
       const labelX = baseIntegration ? tx-labelWidth/2 : end ? tx-labelWidth+px(8) : tx-px(8);
       const baseline = baseIntegration ? y+px(38) : y+px(lines.length>1?-4:6);
       return `<g ${attrs(r)} data-route="${type}" class="project-node transit-station" data-x="${x}" data-y="${y}">
-        <title>${esc(r.display?.shortName || r.name)} · ${esc(r.date || 'Date unverified')}</title>
+        <title>${esc(r.display?.shortName || r.name)} · ${esc(r.date || r.dateMonth || 'Date unverified')}</title>
         <rect class="transit-label-hit" x="${labelX}" y="${baseIntegration?baseline-px(24):y-px(22)}" width="${labelWidth}" height="${px(44)}" fill="transparent" />
         <circle class="transit-hit-target" data-hit-target="station" cx="${x}" cy="${y}" r="${px(22)}" fill="transparent" />
         <circle cx="${x}" cy="${y}" r="${px(6)}" fill="#F6F5F0" stroke="${colors[type]}" stroke-width="${px(3)}" />
@@ -120,13 +123,23 @@ export function transit(records, h = {}) {
     const labelWidth = Math.max(...lines.map(s => s.length)) * 10.5 + 16;
     const labelX = anchor === 'end' ? tx - labelWidth + 8 : anchor === 'middle' ? tx - labelWidth / 2 : tx - 8;
     return `<g ${attrs(r)} data-route="${type}" class="project-node transit-station" style="cursor:pointer" data-x="${x}" data-y="${y}">
-      <title>${esc(r.display?.shortName || r.name)} · ${esc(r.date || 'Date unverified')}</title>
+      <title>${esc(r.display?.shortName || r.name)} · ${esc(r.date || r.dateMonth || 'Date unverified')}</title>
       <rect x="${labelX}" y="${ty-22}" width="${labelWidth}" height="${lines.length*24+8}" fill="transparent" />
       <circle cx="${x}" cy="${y}" r="16" fill="transparent" />
       <circle cx="${x}" cy="${y}" r="7.5" fill="#F6F5F0" stroke="${colors[type]}" stroke-width="3.5" />
       <text x="${tx}" y="${ty}" text-anchor="${anchor}" fill="#252523" font-size="20" font-weight="450" letter-spacing="-.35">${lines.map((s,i) => `<tspan x="${tx}" dy="${i ? 24 : 0}">${esc(s)}</tspan>`).join('')}</text>
     </g>`;
   };
+  if (groups.evaluation.length > points.evaluation.length) {
+    // Spread stations along the red route, alternating labels on its busiest leg.
+    const n = groups.evaluation.length;
+    points.evaluation = groups.evaluation.map((_,i) => {
+      const y = 520 - 460*i/(n-1);
+      const x = y >= 440 ? y-40 : y >= 360 ? 400 : y >= 180 ? 760-y : 580;
+      const right = i%2 === 1;
+      return [x, y, x + (right ? 22 : -22), y + 5, right ? 'start' : 'end'];
+    });
+  }
   const stations = Object.entries(groups).map(([type,xs]) => xs.map((r,i) => station(r,points[type][i] || fallbackPoint(i,xs.length,type),type)).join('')).join('');
   return `<g class="transit-network" font-family="Arial, Helvetica, sans-serif">
     <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">

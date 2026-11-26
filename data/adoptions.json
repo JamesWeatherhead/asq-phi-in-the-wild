@@ -1,5 +1,5 @@
 {
-  "auditDate": "2026-10-23",
+  "auditDate": "2026-11-26",
   "countingRule": "External projects with verified evaluation, integration, or methodological adaptation. Mention-only records are excluded from reuse counts and growth. One project per related artifact family.",
   "projects": [
     {
@@ -8,20 +8,18 @@
       "owner": "Custodian Labs",
       "category": "Evaluation use",
       "summary": "Used a 250-query ASQ-PHI subset to compare downstream detection before and after surrogate replacement, within a seven-benchmark study. This tests detectability of replaced identifiers, a proxy for utility.",
-      "methodology": "Latest v5 ASQ endpoint includes 534 replaced spans. Label-agnostic overlap recall across the detector panel is 91.9% before versus 91.1% after replacement; paired change −0.81 percentage points, 90% document-cluster bootstrap interval −1.37 to −0.26.",
+      "methodology": "Across eleven detectors, v6 reports mean overlap recall of 91.9% before and 91.1% after substitution on replaced ASQ-PHI spans. The paired change is −0.81 percentage points (90% interval −1.36 to −0.24).",
       "caveats": [
-        "Only the replaced population is tested; replacement covers 80.9% of ASQ gold identifiers.",
-        "Gemma 4 31B transformed ASQ run covers 101/250 documents.",
-        "v2 corrected v1 span alignment and statistics; v1 explanations of truncation and redaction were withdrawn. Use v5 for current numerical claims.",
-        "Authors are affiliated with the transform's developer. No independent replication performed in this audit."
+        "The transform replaced 77.8% of the gold spans. The paired detection endpoint covers the replaced spans.",
+        "The authors developed the transform. Detection of surrogate identifiers measures detectability, and does not establish clinical utility or privacy protection.",
+        "Some detector runs on transformed documents were incomplete. Detector-specific rows use the documents scored by that detector."
       ],
-      "quote": "Seven clinical and general-PII benchmarks, 250 documents each: ASQ-PHI (English clinical queries)",
-      "sourceLabel": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study · Section 5 benchmarks; Section 6.2/Table 2; Section 6.4; Appendix A version corrections",
-      "sourceUrl": "https://arxiv.org/html/2608.03172v5",
+      "sourceLabel": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study (v6) · Section 4 (benchmarks); Section 5, Table 2",
+      "sourceUrl": "https://arxiv.org/html/2608.03172v6",
       "sources": [
         {
-          "label": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study (v5)",
-          "url": "https://arxiv.org/html/2608.03172v5"
+          "label": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study (v6)",
+          "url": "https://arxiv.org/html/2608.03172v6"
         },
         {
           "label": "Submission history",
@@ -38,22 +36,26 @@
         {
           "label": "Related project artifact",
           "url": "https://custodianlabs.pages.dev"
+        },
+        {
+          "label": "ML4H 2026 accepted papers, archival Proceedings Track",
+          "url": "https://ml4h.ahli.cc/attend/accepted-papers/"
         }
       ],
       "date": "2026-08-04",
       "dateLabel": "arXiv v1 submission date; v1 full text explicitly uses ASQ-PHI",
       "dateSourceUrl": "https://arxiv.org/abs/2608.03172",
-      "status": "arXiv preprint; no peer-reviewed venue verified",
+      "status": "Accepted to the ML4H 2026 archival Proceedings Track. The arXiv manuscript is public; publication of the proceedings version was not verified.",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-10-23",
+      "verifiedAt": "2026-11-26",
       "countedAsReuse": true,
       "researchPreprint": true,
-      "sourceReview": "Full paper, methods, evaluation, references and appendices reviewed; PDF supplements inspected where HTML omitted content.",
+      "sourceReview": "ASQ-PHI methods, results, reference and submission history checked.",
       "title": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study",
-      "authors": "Qiming Bao; Sherry J. H. Feng; Kim Chester Eugenio; Meng Fon",
-      "version": "v5",
-      "evidenceLocator": "Section 5 benchmarks; Section 6.2/Table 2; Section 6.4; Appendix A version corrections",
+      "authors": "Qiming Bao; Sherry J. H. Feng; Kim Chester V. Eugenio; Meng Foon",
+      "version": "v6",
+      "evidenceLocator": "Section 4 (benchmarks); Section 5, Table 2",
       "deduplication": "Paper versions, benchmark repository, dashboard, slides and reproducibility page form one adoption record.",
       "display": {
         "shortName": "Guardian Layer · Custodian",
@@ -67,7 +69,7 @@
       },
       "artSlot": 4,
       "hover": {
-        "reference": "Bao et al. · arXiv:2608.03172 · v5",
+        "reference": "Bao et al. · arXiv:2608.03172 · v6",
         "dateKind": "Preprint first submitted (v1)"
       }
     },
@@ -115,7 +117,7 @@
       "status": "arXiv preprint; no peer-reviewed venue verified",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-10-23",
+      "verifiedAt": "2026-11-26",
       "countedAsReuse": true,
       "researchPreprint": true,
       "sourceReview": "Full paper, methods, evaluation, references and appendices reviewed; PDF supplements inspected where HTML omitted content.",
@@ -153,13 +155,12 @@
         "Text detection scores do not estimate identifier recall in speech or end-to-end audio privacy and cannot be multiplied by replacement realization.",
         "This is research evidence, not proof of Oracle product deployment, certification or endorsement."
       ],
-      "quote": "We test text detection on all 1,051 synthetic ASQ-PHI queries",
-      "sourceLabel": "AegisVox: Factorized Privacy and Clinical Preservation for Long-Form Speech · Section 4.2; Section 5.2; Appendix H/Table 5 and category Table 6",
-      "sourceUrl": "https://arxiv.org/html/2610.14643v1",
+      "sourceLabel": "AegisVox: Factorized Privacy and Clinical Preservation for Long-Form Speech (v2) · Section 4.2; Appendix H, Tables 5 and 6",
+      "sourceUrl": "https://arxiv.org/html/2610.14643v2",
       "sources": [
         {
-          "label": "AegisVox: Factorized Privacy and Clinical Preservation for Long-Form Speech (v1)",
-          "url": "https://arxiv.org/html/2610.14643v1"
+          "label": "AegisVox: Factorized Privacy and Clinical Preservation for Long-Form Speech (v2)",
+          "url": "https://arxiv.org/html/2610.14643v2"
         },
         {
           "label": "Submission history",
@@ -168,22 +169,26 @@
         {
           "label": "Related project artifact",
           "url": "https://github.com/spraphul/aegisvox"
+        },
+        {
+          "label": "ML4H 2026 accepted papers, archival Proceedings Track",
+          "url": "https://ml4h.ahli.cc/attend/accepted-papers/"
         }
       ],
       "date": "2026-10-10",
       "dateLabel": "arXiv v1 submission date",
       "dateSourceUrl": "https://arxiv.org/abs/2610.14643",
-      "status": "arXiv preprint; no peer-reviewed venue verified",
+      "status": "Accepted to the ML4H 2026 archival Proceedings Track. The arXiv manuscript is public; publication of the proceedings version was not verified.",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-10-23",
+      "verifiedAt": "2026-11-26",
       "countedAsReuse": true,
       "researchPreprint": true,
-      "sourceReview": "Full paper, methods, evaluation, references and appendices reviewed; PDF supplements inspected where HTML omitted content.",
+      "sourceReview": "ASQ-PHI methods, results, reference and submission history checked.",
       "title": "AegisVox: Factorized Privacy and Clinical Preservation for Long-Form Speech",
       "authors": "Praphul Singh; Akshat Agarwal; Ratul Ghosh; Aashna Kanuga; Devashish Khatwani; Anurag Dwarakanath; Sri Gadde; Krishnaram Kenthapadi",
-      "version": "v1",
-      "evidenceLocator": "Section 4.2; Section 5.2; Appendix H/Table 5 and category Table 6",
+      "version": "v2",
+      "evidenceLocator": "Section 4.2; Appendix H, Tables 5 and 6",
       "deduplication": "Manuscript, appendices and code repository form one project record.",
       "display": {
         "shortName": "AegisVox · Oracle Health AI",
@@ -197,7 +202,7 @@
       },
       "artSlot": 8,
       "hover": {
-        "reference": "Singh et al. · arXiv:2610.14643",
+        "reference": "Singh et al. · arXiv:2610.14643 · v2",
         "dateKind": "Preprint first submitted"
       }
     },
@@ -674,6 +679,268 @@
       "hover": {
         "reference": "Protostar AI · Validation and Benchmarks",
         "dateKind": "Page updated; first use unknown"
+      }
+    },
+    {
+      "id": "health-universe",
+      "name": "Health Universe",
+      "title": "Health Universe Ranks #1 in Clinical De-identification, Ahead of AWS, Google and Microsoft",
+      "authors": "Health Universe",
+      "owner": "Health Universe",
+      "category": "Evaluation use",
+      "status": "Company benchmark report",
+      "summary": "Compared twelve de-identification systems across four corpora and reported a separate ASQ-PHI result for each system.",
+      "methodology": "The results table gives character recall on ASQ-PHI, including 0.978 for Health Universe. The overall F2 score averages across all four corpora.",
+      "caveats": [
+        "The vendor evaluated its own system. The public page gives a month and year without a day of publication."
+      ],
+      "sourceLabel": "Results, “ASQ-PHI synthetic” column",
+      "sourceUrl": "https://www.healthuniverse.com/research/deidentification-benchmark-clinical-notes",
+      "sources": [
+        {
+          "label": "Results, “ASQ-PHI synthetic” column",
+          "url": "https://www.healthuniverse.com/research/deidentification-benchmark-clinical-notes"
+        }
+      ],
+      "evidenceLocator": "Results, “ASQ-PHI synthetic” column",
+      "date": null,
+      "dateLabel": "The report is dated October 2026. The exact day is unknown.",
+      "dateSourceUrl": "https://www.healthuniverse.com/research/deidentification-benchmark-clinical-notes",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Health Universe",
+        "oneLine": "Reports ASQ-PHI character recall for twelve de-identification tools.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 11,
+      "hover": {
+        "reference": "Health Universe",
+        "dateKind": "Public evidence"
+      },
+      "dateMonth": "2026-10"
+    },
+    {
+      "id": "deidsharp",
+      "name": "DeidSharp",
+      "title": "A local language model layered with rule-based and neural detectors for clinical text de-identification: an open-source toolkit and evaluation",
+      "authors": "Valentin Burkin",
+      "owner": "Valentin Burkin",
+      "category": "Evaluation use",
+      "status": "arXiv preprint (v1)",
+      "summary": "Used all 1,051 ASQ-PHI queries in development and final evaluation of a toolkit combining patterns, clinical named-entity recognition and a local language model.",
+      "methodology": "Table 3 reports span recall, precision and the proportion of non-PHI text removed. The author also compared configurations using character recall.",
+      "caveats": [
+        "The entire ASQ-PHI corpus was available during development. The ASQ-PHI result has no held-out split.",
+        "The study scorer reports 2,976 ASQ-PHI spans. The source dataset describes 2,973 annotated elements."
+      ],
+      "sourceLabel": "Methods §3.2; results, Table 3",
+      "sourceUrl": "https://arxiv.org/html/2611.12709v1#S4.T3",
+      "sources": [
+        {
+          "label": "Methods §3.2; results, Table 3",
+          "url": "https://arxiv.org/html/2611.12709v1#S4.T3"
+        },
+        {
+          "label": "Submission history",
+          "url": "https://arxiv.org/abs/2611.12709"
+        }
+      ],
+      "evidenceLocator": "Methods §3.2; results, Table 3",
+      "date": "2026-11-09",
+      "dateLabel": "arXiv v1 submission date",
+      "dateSourceUrl": "https://arxiv.org/abs/2611.12709",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "DeidSharp",
+        "oneLine": "Used all 1,051 queries to develop and evaluate a local de-identifier.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 12,
+      "hover": {
+        "reference": "Valentin Burkin",
+        "dateKind": "Preprint first submitted"
+      },
+      "version": "v1",
+      "researchPreprint": true
+    },
+    {
+      "id": "multi-tier-edge-triage",
+      "name": "Multi-Tier Edge Triage",
+      "title": "Multi-Tier Edge Triage: Optimizing Latency for Safe Clinical Agents",
+      "authors": "Joshua Broyde; Sarita A. Joshi",
+      "owner": "Google Cloud",
+      "category": "Evaluation use",
+      "status": "arXiv preprint (v1)",
+      "summary": "Built a balanced test set for screening clinical prompts by pairing each of 832 ASQ-PHI positive queries with a newly generated PHI-free counterpart.",
+      "methodology": "The authors matched prompt length and clinical context. They used the 1,664 prompts to compare local and cloud guardrails on prompt-level classification and latency.",
+      "caveats": [
+        "The comparison uses generated controls in place of the original 219 hard negatives. Its unit is a prompt, rather than an identifier span."
+      ],
+      "sourceLabel": "Section 3.3 and Appendix B, Table 5",
+      "sourceUrl": "https://arxiv.org/html/2611.26914v1#S3.SS3",
+      "sources": [
+        {
+          "label": "Section 3.3 and Appendix B, Table 5",
+          "url": "https://arxiv.org/html/2611.26914v1#S3.SS3"
+        },
+        {
+          "label": "Benchmark results, Table 5",
+          "url": "https://arxiv.org/html/2611.26914v1#A2.T5"
+        },
+        {
+          "label": "Submission history",
+          "url": "https://arxiv.org/abs/2611.26914"
+        }
+      ],
+      "evidenceLocator": "Section 3.3 and Appendix B, Table 5",
+      "date": "2026-11-20",
+      "dateLabel": "arXiv v1 submission date",
+      "dateSourceUrl": "https://arxiv.org/abs/2611.26914",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Multi-Tier Edge Triage",
+        "oneLine": "Pairs 832 ASQ-PHI positive queries with 832 length-matched controls.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 13,
+      "hover": {
+        "reference": "Joshua Broyde; Sarita A. Joshi",
+        "dateKind": "Preprint first submitted"
+      },
+      "version": "v1",
+      "researchPreprint": true
+    },
+    {
+      "id": "scrubx",
+      "name": "ScrubX",
+      "title": "ScrubX: Public test sets",
+      "authors": "BibeshT-TXST (repository owner)",
+      "owner": "BibeshT-TXST",
+      "category": "Evaluation use",
+      "status": "Software benchmark documentation",
+      "summary": "Converted the 1,051 ASQ-PHI queries into the ScrubX test format and benchmarked its detectors against the pinned release.",
+      "methodology": "The external-set documentation maps entity types, strips leading titles and field words from gold values, and specifies how month-only dates are represented.",
+      "caveats": [
+        "Normalizing gold labels changed reported recall. The scored items differ from the unmodified annotations."
+      ],
+      "sourceLabel": "Public test sets, conversion notes and results link",
+      "sourceUrl": "https://github.com/BibeshT-TXST/ScrubX/blob/41f77ae5041589bd432819b6bd9193b7e74d605a/eval/external/README.md",
+      "sources": [
+        {
+          "label": "Public test sets, conversion notes and results link",
+          "url": "https://github.com/BibeshT-TXST/ScrubX/blob/41f77ae5041589bd432819b6bd9193b7e74d605a/eval/external/README.md"
+        }
+      ],
+      "evidenceLocator": "Public test sets, conversion notes and results link",
+      "date": "2026-10-31",
+      "dateLabel": "Repository commit added the converted dataset.",
+      "dateSourceUrl": "https://github.com/BibeshT-TXST/ScrubX/commit/3014ab7602b45f20de345e2dab379041edf29be4",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "ScrubX",
+        "oneLine": "Scores detectors on all 1,051 queries after mapping the gold labels.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 14,
+      "hover": {
+        "reference": "BibeshT-TXST (repository owner)",
+        "dateKind": "Public evidence"
+      }
+    },
+    {
+      "id": "health-transformation-lab",
+      "name": "Health Transformation Lab",
+      "title": "Health Transformation Lab NLP: De-identification",
+      "authors": "Health Transformation Lab",
+      "owner": "Health Transformation Lab",
+      "category": "Evaluation use",
+      "status": "Software benchmark documentation",
+      "summary": "Scored local de-identification engines and detector combinations on ASQ-PHI, measuring both identifier recovery and changes to clean queries.",
+      "methodology": "The documentation reports all 1,051 queries, including 219 clean controls, and explains how the scoring code aligned gold values to text.",
+      "caveats": [
+        "The Amazon Comprehend Medical figures are quoted from the ASQ-PHI benchmark. The project ran the local engines."
+      ],
+      "sourceLabel": "Results on ASQ-PHI (1,051 queries, external)",
+      "sourceUrl": "https://github.com/healthtransformationlab/health-transformation-lab-nlp/blob/5e705342af03451fc707fca9ed0cff847759da63/docs/deidentification.md#results-on-asq-phi-1051-queries-external",
+      "sources": [
+        {
+          "label": "Results on ASQ-PHI (1,051 queries, external)",
+          "url": "https://github.com/healthtransformationlab/health-transformation-lab-nlp/blob/5e705342af03451fc707fca9ed0cff847759da63/docs/deidentification.md#results-on-asq-phi-1051-queries-external"
+        }
+      ],
+      "evidenceLocator": "Results on ASQ-PHI (1,051 queries, external)",
+      "date": "2026-10-26",
+      "dateLabel": "Repository commit reports ASQ-PHI engine outcomes.",
+      "dateSourceUrl": "https://github.com/healthtransformationlab/health-transformation-lab-nlp/commit/4d5e6a72f119fc895773d6e8e1383723ae05f5d7",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Health Transformation Lab",
+        "oneLine": "Measures identifier recovery and over-redaction on all 1,051 queries.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 15,
+      "hover": {
+        "reference": "Health Transformation Lab",
+        "dateKind": "Public evidence"
+      }
+    },
+    {
+      "id": "pii-sanitizer",
+      "name": "pii-sanitizer / Scrubber",
+      "title": "pii-sanitizer: Results",
+      "authors": "clawdbotatg / austintgriffith (repository accounts)",
+      "owner": "clawdbotatg / austintgriffith",
+      "category": "Evaluation use",
+      "status": "Software benchmark documentation",
+      "summary": "Ran all 1,051 queries through a substitution, review and routing pipeline. The results report residual labeled words and changes to 219 clean controls.",
+      "methodology": "The run records which queries were sent, edited or kept local. The authors separately adjudicate remaining labeled fragments under their own policy.",
+      "caveats": [
+        "The operator’s interpretation of residual fragments depends on its identifier policy. The linked Scrubber repository incorporated the same evaluation."
+      ],
+      "sourceLabel": "Results, full ASQ-PHI evaluation",
+      "sourceUrl": "https://github.com/clawdbotatg/pii-sanitizer/blob/96ca0e93b136075848e703e26434fed133488263/RESULTS.md",
+      "sources": [
+        {
+          "label": "Results, full ASQ-PHI evaluation",
+          "url": "https://github.com/clawdbotatg/pii-sanitizer/blob/96ca0e93b136075848e703e26434fed133488263/RESULTS.md"
+        },
+        {
+          "label": "Merged Scrubber project",
+          "url": "https://github.com/austintgriffith/scrubber/commit/dfc2153aae6995f4817eb3d833e92431a27ebddc"
+        }
+      ],
+      "evidenceLocator": "Results, full ASQ-PHI evaluation",
+      "date": "2026-10-26",
+      "dateLabel": "Dated run artifact in the results report (20261026).",
+      "dateSourceUrl": "https://github.com/clawdbotatg/pii-sanitizer/blob/96ca0e93b136075848e703e26434fed133488263/results/pipeline-asq-qwen3_8b-20261026-190258.json",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-26",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "pii-sanitizer / Scrubber",
+        "oneLine": "Tests a redaction and routing pipeline on the complete ASQ-PHI corpus.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 16,
+      "hover": {
+        "reference": "clawdbotatg / austintgriffith (repository accounts)",
+        "dateKind": "Public evidence"
       }
     }
   ],

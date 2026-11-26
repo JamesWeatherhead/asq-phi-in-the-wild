@@ -2,9 +2,9 @@
 
 A calm, source-linked map of research and software reuse of ASQ-PHI.
 
-**[Explore the map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/)** · [Evidence and methodology](https://jamesweatherhead.github.io/asq-phi-in-the-wild/audit-report.html)
+**[Explore the map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/)** · [Dated research impact log](RESEARCH-IMPACT.md) · [Evidence and methodology](https://jamesweatherhead.github.io/asq-phi-in-the-wild/audit-report.html)
 
-The October 23, 2026 audit documents **11 external reuse projects**: 8 evaluations, 2 software integrations, and 1 methodological adaptation. Two mention-only records are listed separately and excluded from reuse counts. Related papers, versions, repositories and model cards are grouped into one project record.
+The November 26, 2026 check documents **17 external reuse projects** across 14 evaluations, 2 software integrations and 1 methodological adaptation. The October 23 baseline contained 11 projects. Two mention-only records are listed separately and excluded from reuse counts. Related papers, versions, repositories and model cards are grouped into one project record.
 
 Select a station for its project and sources. Hover or keyboard focus reveals its documented date and reference. Select the ASQ-PHI origin for the original paper, repository and dataset. On phones, the map becomes a taller, scrollable composition with readable names and 44-pixel station targets.
 
@@ -20,16 +20,16 @@ Weatherhead, Golovko & McCaffrey. *Data in Brief* (2026).
 
 Routes group **evaluation**, **integration**, and **methodological adaptation**. Their joins do not establish collaboration or dependence between projects. Stations proceed from earlier to later documented dates along each route; the map is not a shared calendar scale.
 
-Dates refer to the cited submission, commit, release or page update. They do not necessarily establish the first use of ASQ-PHI. Undated records stay outside the dated cumulative History view. Verification establishes a supported relationship; performance results have not been independently rerun. The evidence report records methods, scoring differences, publication status, search limits and caveats.
+Dates refer to the cited submission, commit, release or page update. They do not necessarily establish the first use of ASQ-PHI. Records with only a month or no source date stay outside the dated cumulative History view. Verification establishes a supported relationship; performance results have not been independently rerun. The evidence report records methods, scoring differences, publication status, search limits and caveats.
 
 ## Update the record
 
-Edit [`data/adoptions.json`](data/adoptions.json). Keep one record per related project family, with primary sources, an evidence locator, date basis, review date, methodology and caveats. Never assign a date from the order in which a project was discovered.
+Record each dated check and its changes in [RESEARCH-IMPACT.md](RESEARCH-IMPACT.md). Edit [`data/adoptions.json`](data/adoptions.json) for verified external project evidence. Keep one record per related project family, with primary sources, an evidence locator, date basis, review date, methodology and caveats. Never assign a date from the order in which a project was discovered.
 
 - `verified` means primary evidence supports the classified relationship.
 - `external` excludes creator-owned work.
 - `countedAsReuse` excludes citation or mention alone.
-- `date`, `dateLabel`, and `dateSourceUrl` document the evidence date; use `null` when unknown.
+- `date`, `dateLabel`, and `dateSourceUrl` document the evidence date; use `null` when the day is unknown and `dateMonth` (YYYY-MM) when the source gives a month.
 - `display` and `hover` hold concise labels; `origin` holds original-work metadata.
 - `auditDate` is the audit cutoff. Change a record's `verifiedAt` only after reviewing its sources again.
 
@@ -61,6 +61,6 @@ To suggest a documented use or correction, [open an issue](https://github.com/Ja
 
 ## Audit scope and rights
 
-This is a bounded public-source audit through October 23, 2026. Direct Google Scholar access was blocked, and citation-index coverage was incomplete. Sources may change after review. No benchmark results were independently rerun; scores from different methods should not be ranked as a single leaderboard.
+The map reflects a bounded public-source audit through November 26, 2026. The dated log records search coverage and outstanding leads for each check. Sources may change after review. No benchmark results were independently rerun; scores from different methods should not be ranked as a single leaderboard.
 
 The website code is MIT licensed. Linked papers, datasets, software, project names and attributed evidence excerpts retain their respective rights and licenses. This record does not imply endorsement by the listed projects.

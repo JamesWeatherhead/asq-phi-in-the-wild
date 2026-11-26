@@ -10,6 +10,10 @@ for r in projects:
  assert r['category'] in categories
  assert r['countedAsReuse']==(r['category']!='Citation or mention')
  assert r['caveats'] and r['sources']
+ if r.get('dateMonth'):
+  assert re.fullmatch(r'\d{4}-(?:0[1-9]|1[0-2])',r['dateMonth'])
+  assert r['date'] is None and r['dateMonth'] <= data['auditDate'][:7]
+  assert r['dateLabel'] and r['dateSourceUrl'].startswith('https://')
  if r.get('date'):
   assert datetime.date.fromisoformat(r['date'])<=datetime.date.fromisoformat(data['auditDate'])
   assert r['dateLabel'] and r['dateSourceUrl'].startswith('https://')
