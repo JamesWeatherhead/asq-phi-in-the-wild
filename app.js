@@ -11,7 +11,7 @@ function evidenceDate(record) {
 let records=[],reuse=[],work=null,shown=0,currentView='index',origin=null,auditDate=null;
 const panel=$('#panel');
 function display(r){return r.display||{shortName:r.name,oneLine:r.summary,typeShort:r.category}}
-function showHover(r){const card=$('#art-hover');if(!r){card.hidden=true;card.innerHTML='';return}const isOrigin=r.id==='origin';const item=isOrigin?origin:r,meta=isOrigin?origin:r.hover;card.innerHTML=`<span class="hover-name">${h(isOrigin?'ASQ-PHI':display(r).shortName)}</span><span class="hover-date">${evidenceDate(item)}${meta?.dateKind?' · '+h(meta.dateKind):''}</span><span class="hover-reference">${h(meta?.reference||r.owner)}</span>`;card.hidden=false;}
+function showHover(r){const card=$('#art-hover');if(!r){card.hidden=true;return}const isOrigin=r.id==='origin';const item=isOrigin?origin:r,meta=isOrigin?origin:r.hover;card.innerHTML=`<span class="hover-name">${h(isOrigin?'ASQ-PHI':display(r).shortName)}</span><span class="hover-date">${evidenceDate(item)}${meta?.dateKind?' · '+h(meta.dateKind):''}</span><span class="hover-reference">${h(meta?.reference||r.owner)}</span>`;card.hidden=false;}
 function sourceAction(r){return r.sourceUrl.includes('arxiv')?'Read the paper':r.sourceUrl.includes('huggingface')?'View the card':r.sourceUrl.includes('protostar')?'Read the validation':'View the source'}
 function openPanel(kind,id){currentView=kind;$('#panel-back').hidden=kind!=='project';$('#panel-kicker').textContent=kind==='project'?'PROJECT RECORD':kind==='history'?'DATED EVIDENCE':kind==='about'?'ASQ-PHI':'THE RECORD';
  if(kind==='index')renderIndex();if(kind==='project')renderProject(id);if(kind==='about')renderAbout();if(kind==='history')renderHistory();

@@ -44,6 +44,10 @@ footer{font-size:16px}header>.quiet,.art-controls>.quiet,.bottom-actions>.quiet{
   .theme-stage .mobile-transit-map text,.theme-stage .mobile-transit-map .project-label,.theme-stage .mobile-transit-map .theme-label{display:inline}
   .theme-stage .mobile-transit-map text{pointer-events:none}
   .gallery .art-hover{position:relative;inset:auto;transform:none;max-width:none;width:100%;margin:4px 0 18px;min-height:92px}
+  @media (hover:hover){
+    /* Keep the controls still when a mouse click moves focus off a station. */
+    .gallery .art-hover[hidden]{display:flex!important;visibility:hidden}
+  }
   .gallery .bottom-line{position:relative;inset:auto;display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:24px 0}
   .gallery .count-block{gap:10px;min-height:44px}
   .gallery .count-block strong{font-size:45px}
