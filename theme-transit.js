@@ -26,6 +26,11 @@ export function transit(records, h = {}) {
   const esc = h.esc || (v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
   const attrs = r => h.attributes ? h.attributes(r) : `data-project="${esc(r.id)}" tabindex="0" role="button"`;
   const colors = { evaluation: '#AA4038', integration: '#365F79', adaptation: '#79774C' };
+  const legend = [
+    ['integration', 'Integration', 108],
+    ['evaluation', 'Evaluation', 440],
+    ['adaptation', 'Methodological adaptation', 700]
+  ];
   const groups = { evaluation: [], integration: [], adaptation: [] };
   records.forEach(r => groups[routeType(r)].push(r));
   Object.values(groups).forEach(xs => xs.sort((a,b) => (a.date || a.dateMonth || '9999').localeCompare(b.date || b.dateMonth || '9999') || a.id.localeCompare(b.id)));
@@ -90,7 +95,7 @@ export function transit(records, h = {}) {
         <rect x="${195+px(16)}" y="${originY-px(22)}" width="${px(90)}" height="${px(44)}" fill="transparent" />
         <text class="mobile-origin-label" style="font-size:${px(20)}px" x="${195+px(21)}" y="${originY+px(6)}" font-size="${px(20)}" fill="#252523" font-weight="600" letter-spacing="-.8">ASQ-PHI</text>
       </g>
-      <g class="mobile-map-legend" font-size="${px(14)}" fill="#66665F">${[['evaluation','Evaluation'],['integration','Integration'],['adaptation','Methodological adaptation']].map(([type,label],i)=>{
+      <g class="mobile-map-legend" font-size="${px(14)}" fill="#66665F">${legend.map(([type,label],i)=>{
         const y=originY+65+px(i*27);
         return `<path d="M40 ${y} h${px(20)}" stroke="${colors[type]}" stroke-width="${px(3)}" stroke-linecap="round"/><text style="font-size:${px(14)}px" x="${40+px(31)}" y="${y+px(5)}">${label}</text>`;
       }).join('')}</g>
@@ -110,14 +115,18 @@ export function transit(records, h = {}) {
       [580, 130, 556, 137, 'end'],
       [580, 80, 604, 87, 'start']
     ],
-    integration: [[250,610,250,647,'middle'], [108,280,132,287,'start']],
+    integration: groups.integration.map((_, i, stations) => {
+      if (i === 0) return [250,610,250,647,'middle'];
+      // Keep the earliest stop at the junction and space later stops up the blue line.
+      const intervals = stations.length - 2;
+      const y = intervals === 0 ? 280 : 100 + (stations.length - 1 - i) * Math.min(180, 300 / intervals);
+      return [108, y, 132, y + 7, 'start'];
+    }),
     adaptation: [[894,350,875,331,'end']]
   };
   const fallbackPoint = (i,n,type) => type === 'evaluation'
     ? [580, Math.max(55, 520-i*465/Math.max(1,n-1)), 604, Math.max(62,527-i*465/Math.max(1,n-1)), 'start']
-    : type === 'integration'
-      ? [108,560-i*460/Math.max(1,n-1),132,565-i*460/Math.max(1,n-1),'start']
-      : [894,350-i*240/Math.max(1,n-1),875,331-i*240/Math.max(1,n-1),'end'];
+    : [894,350-i*240/Math.max(1,n-1),875,331-i*240/Math.max(1,n-1),'end'];
   const station = (r, point, type) => {
     const [x,y,tx,ty,anchor] = point;
     const name = r.display?.shortName || r.name;
@@ -134,7 +143,8 @@ export function transit(records, h = {}) {
     points.evaluation = groups.evaluation.map((_,i) => {
       const y = 520 - 460*i/(n-1);
       const x = y >= 440 ? y-40 : y >= 360 ? 400 : y >= 180 ? 760-y : 580;
-      const right = i%2 === 1;
+      // Keep the lower labels clear of the olive route rising from the origin.
+      const right = i%2 === 1 && y < 480;
       return [x, y, x + (right ? 29 : -29), y + 5, right ? 'start' : 'end'];
     });
   }
@@ -153,13 +163,9 @@ export function transit(records, h = {}) {
       <circle cx="500" cy="610" r="5" fill="#252523" />
       <text x="533" y="618" font-size="25" fill="#252523" font-weight="600" letter-spacing="-1">ASQ-PHI</text>
     </g>
-    <g font-size="16" fill="#66665F" transform="translate(-55 0)">
-      <path d="M267 684 h24" stroke="${colors.evaluation}" stroke-width="4" stroke-linecap="round" />
-      <text x="301" y="689">Evaluation</text>
-      <path d="M437 684 h24" stroke="${colors.integration}" stroke-width="4" stroke-linecap="round" />
-      <text x="471" y="689">Integration</text>
-      <path d="M614 684 h24" stroke="${colors.adaptation}" stroke-width="4" stroke-linecap="round" />
-      <text x="648" y="689">Methodological adaptation</text>
-    </g>
+    <g class="desktop-map-legend" font-size="16" fill="#66665F">${legend.map(([type,label,x]) =>
+      `<path d="M${x} 684 h24" stroke="${colors[type]}" stroke-width="4" stroke-linecap="round" />
+       <text x="${x+34}" y="689">${label}</text>`
+    ).join('')}</g>
   </g>`;
 }

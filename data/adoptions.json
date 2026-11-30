@@ -40,18 +40,22 @@
         {
           "label": "ML4H 2026 accepted papers, archival Proceedings Track",
           "url": "https://ml4h.ahli.cc/attend/accepted-papers/"
+        },
+        {
+          "label": "May 22 benchmark results for three detectors on 25 ASQ-PHI queries",
+          "url": "https://github.com/Custodian-Labs/guardian-layer-phi-benchmark/blob/9de0c751383546242ea6fb14076176b3b077d4b2/results/asq_phi_25.summary.json"
         }
       ],
-      "date": "2026-08-04",
-      "dateLabel": "arXiv v1 submission date; v1 full text explicitly uses ASQ-PHI",
-      "dateSourceUrl": "https://arxiv.org/abs/2608.03172",
+      "date": "2026-05-22",
+      "dateLabel": "The repository committed results for three detectors on 25 ASQ-PHI queries. The later 250-query study was first submitted to arXiv on August 4.",
+      "dateSourceUrl": "https://github.com/Custodian-Labs/guardian-layer-phi-benchmark/commit/9de0c751383546242ea6fb14076176b3b077d4b2",
       "status": "Accepted to the ML4H 2026 archival Proceedings Track. The arXiv manuscript is public; publication of the proceedings version was not verified.",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-11-29",
       "countedAsReuse": true,
       "researchPreprint": true,
-      "sourceReview": "ASQ-PHI methods, results, reference and submission history checked.",
+      "sourceReview": "Checked the May 22 per-system results and commit alongside the later study and its submission history.",
       "title": "Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study",
       "authors": "Qiming Bao; Sherry J. H. Feng; Kim Chester V. Eugenio; Meng Foon",
       "version": "v6",
@@ -69,8 +73,8 @@
       },
       "artSlot": 4,
       "hover": {
-        "reference": "Bao et al. · arXiv:2608.03172 · v6",
-        "dateKind": "Preprint first submitted (v1)"
+        "reference": "Custodian Labs · 25-query benchmark",
+        "dateKind": "Benchmark results commit"
       }
     },
     {
@@ -282,16 +286,24 @@
         {
           "label": "Scoring and policy alignment",
           "url": "https://github.com/ewhauser/outis/blob/main/docs/external-verification.md"
+        },
+        {
+          "label": "October 4 external benchmark harness and results protocol",
+          "url": "https://github.com/ewhauser/outis/commit/9337a0ea70dfaa618efb24db27fdc9c3ea078ced"
+        },
+        {
+          "label": "October 10 ASQ-PHI loader commit",
+          "url": "https://github.com/ewhauser/outis/commit/6ce7fb336d57b05e7f8e584c151555cb03f48054"
         }
       ],
-      "date": "2026-10-10",
-      "dateLabel": "ASQ loader commit",
-      "dateSourceUrl": "https://github.com/ewhauser/outis/commit/6ce7fb336d57b05e7f8e584c151555cb03f48054",
+      "date": "2026-10-04",
+      "dateLabel": "The dated commit includes the ASQ-PHI converter and documents results from scoring Outis, MedDeID and GLiNER.",
+      "dateSourceUrl": "https://github.com/ewhauser/outis/commit/9337a0ea70dfaa618efb24db27fdc9c3ea078ced",
       "status": "Public software",
       "verified": true,
       "external": true,
-      "sourceReview": "Full linked primary document and relevant implementation/protocol files read; no inference rerun.",
-      "verifiedAt": "2026-10-23",
+      "sourceReview": "Checked the October 4 commit and its external benchmark documentation alongside the later protocol and loader.",
+      "verifiedAt": "2026-11-29",
       "countedAsReuse": true,
       "display": {
         "shortName": "Outis",
@@ -305,8 +317,8 @@
       },
       "artSlot": 9,
       "hover": {
-        "reference": "Eric Hauser · Outis · 6ce7fb33",
-        "dateKind": "ASQ loader commit"
+        "reference": "Eric Hauser · Outis · 9337a0ea",
+        "dateKind": "Benchmark harness commit"
       }
     },
     {
@@ -412,7 +424,7 @@
       "owner": "bbanany",
       "category": "Methodological adaptation",
       "summary": "Credits ASQ-PHI’s question, record and memo-style variety as inspiration for a 10,000-example Korean PII candidate-classification dataset.",
-      "methodology": "1,000 synthetic profiles × 10 tags; 8,000 train /1,000 validation /1,000 test. Designed for Qwen supervised tuning after an upstream NER stage; source-reference metadata points to 1,051 ASQ-PHI queries.",
+      "methodology": "The dataset has 1,000 synthetic profiles across 10 tags and an 8,000/1,000/1,000 training, validation and test split. The model card documents QLoRA training of Qwen2.5-3B-Instruct on all 8,000 Korean training examples to classify candidates from an upstream NER system.",
       "caveats": [
         "This documents adaptation of the dataset-construction approach; direct reuse of ASQ-PHI records for training or evaluation was not established.",
         "Validation and test share generation frames and phrase components with training; card limits them to in-domain diagnostics.",
@@ -429,17 +441,21 @@
         {
           "label": "Generation statistics and source references",
           "url": "https://huggingface.co/datasets/bbanany/step4_sllm_v2/blob/main/step4_final_10000_statistics.json"
+        },
+        {
+          "label": "Qwen2.5-3B Korean PII adapter, training and limitations",
+          "url": "https://huggingface.co/bbanany/qwen25-3b-korean-pii-qlora"
         }
       ],
       "date": "2026-07-27",
       "dateLabel": "Dataset upload commit",
       "dateSourceUrl": "https://huggingface.co/datasets/bbanany/step4_sllm_v2/commit/97c702e57352569c8c0b969c67ffbb5daafe28bc",
-      "status": "Public dataset",
+      "status": "Public Korean dataset and companion model adapter",
       "verified": true,
       "external": true,
-      "sourceReview": "Full Korean dataset card read, including diversity and scope/limitations; English adaptation entry read in statistics metadata.",
+      "sourceReview": "Checked the Korean dataset card, ASQ-PHI credit in its source-reference metadata and the companion model card’s account of training and synthetic validation.",
       "quoteLabel": "Exact English excerpt from source-reference metadata",
-      "verifiedAt": "2026-10-23",
+      "verifiedAt": "2026-11-29",
       "countedAsReuse": true,
       "display": {
         "shortName": "Korean PII dataset",
@@ -447,7 +463,8 @@
         "typeShort": "Methodological adaptation",
         "sourceButtons": [
           "Dataset card",
-          "Source metadata"
+          "Source metadata",
+          "Model card"
         ]
       },
       "artSlot": 3,
@@ -746,15 +763,31 @@
         {
           "label": "Submission history",
           "url": "https://arxiv.org/abs/2611.12709"
+        },
+        {
+          "label": "October 19 commit containing the October 18 scored ASQ-PHI run",
+          "url": "https://github.com/valburkin/DeidSharp/blob/ee4f226115b2a685eb407415c16675713ac5bf4a/docs/evaluation/results.json"
+        },
+        {
+          "label": "NuGet v1.0.0 package and ASQ-PHI results, October 19 US Central (October 20 UTC)",
+          "url": "https://www.nuget.org/packages/DeidSharp/1.0.0"
+        },
+        {
+          "label": "GitHub software release v1.1.0, October 30",
+          "url": "https://github.com/valburkin/DeidSharp/releases/tag/v1.1.0"
+        },
+        {
+          "label": "Zenodo archive of v1.1.0, publication date October 31",
+          "url": "https://zenodo.org/records/23823966"
         }
       ],
       "evidenceLocator": "Methods §3.2; results, Table 3",
-      "date": "2026-11-09",
-      "dateLabel": "arXiv v1 submission date",
-      "dateSourceUrl": "https://arxiv.org/abs/2611.12709",
+      "date": "2026-10-19",
+      "dateLabel": "The October 19 git commit contains an ASQ-PHI run dated October 18. The arXiv preprint followed on November 9.",
+      "dateSourceUrl": "https://github.com/valburkin/DeidSharp/commit/ee4f226115b2a685eb407415c16675713ac5bf4a",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-11-29",
       "countedAsReuse": true,
       "display": {
         "shortName": "DeidSharp",
@@ -763,11 +796,13 @@
       },
       "artSlot": 12,
       "hover": {
-        "reference": "Valentin Burkin",
-        "dateKind": "Preprint first submitted"
+        "reference": "Valentin Burkin · DeidSharp · ee4f226",
+        "dateKind": "Scored evaluation commit"
       },
       "version": "v1",
-      "researchPreprint": true
+      "researchPreprint": true,
+      "sourceReview": "Checked the October 19 results and evaluation protocol, the v1.1.0 release on GitHub and Zenodo, and the preprint’s ASQ-PHI results.",
+      "deduplication": "The package, GitHub evaluation, Zenodo software release and arXiv preprint describe the same toolkit."
     },
     {
       "id": "multi-tier-edge-triage",
@@ -1190,6 +1225,10 @@
         {
           "label": "Gateway harness, evidence package and attribution",
           "url": "https://github.com/manikandan-knovant/llm-gateway-trust-boundary-eval/blob/8a72b5beb88ec1ba055d1ecf96c965954424e0cc/README.md"
+        },
+        {
+          "label": "Zenodo archive of the harness and measurements, v1.0.1, November 10",
+          "url": "https://zenodo.org/records/24095505"
         }
       ],
       "evidenceLocator": "Experiment E11, ASQ-PHI scoring and before/after results",
@@ -1209,7 +1248,9 @@
       "hover": {
         "reference": "manikandan-knovant/llm-gateway-trust-boundary-eval",
         "dateKind": "Evaluation commit"
-      }
+      },
+      "sourceReview": "Checked the E11 results, repository documentation and Zenodo v1.0.1 release description identifying ASQ-PHI testing.",
+      "deduplication": "The GitHub harness and archived Zenodo release document one gateway evaluation."
     },
     {
       "id": "clinical-phi-protection",
@@ -1257,6 +1298,225 @@
       "hover": {
         "reference": "Ahmetemintek/clinical-phi-protection",
         "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "pii-shield",
+      "name": "PII-Shield",
+      "title": "Measuring a tokenizer bug’s exposure on ASQ-PHI clinical queries",
+      "authors": "aragossa",
+      "owner": "pii-shield",
+      "category": "Evaluation use",
+      "status": "Merged scanner fix with a reported corpus measurement",
+      "summary": "The maintainer examined ASQ-PHI queries to estimate how often an unpaired apostrophe could trigger a scanner bug. The September 14 pull request reports that 20% of the queries contained one.",
+      "methodology": "The pull request reports apostrophe prevalence in ASQ-PHI and two UK judgments. Its accompanying regression tests use constructed strings to exercise the change in the scanner.",
+      "caveats": [
+        "The percentage describes a feature of the query text. It gives neither a measured PHI leak rate nor a detector accuracy score. The pull request does not give a denominator or publish a per-query analysis."
+      ],
+      "sourceLabel": "Merged pull request with the ASQ-PHI measurement",
+      "sourceUrl": "https://github.com/pii-shield/pii-shield/pull/198",
+      "sources": [
+        {
+          "label": "Pull request with the ASQ-PHI corpus measurement",
+          "url": "https://github.com/pii-shield/pii-shield/pull/198"
+        },
+        {
+          "label": "Merged scanner fix and regression tests",
+          "url": "https://github.com/pii-shield/pii-shield/commit/02f587d8d3cb19e52e02b3596ccaca46cae3f0ad"
+        }
+      ],
+      "evidenceLocator": "Opening description of pull request #198, paragraph reporting corpus exposure",
+      "date": "2026-09-14",
+      "dateLabel": "The pull request reporting the ASQ-PHI measurement was opened and merged on September 14.",
+      "dateSourceUrl": "https://github.com/pii-shield/pii-shield/pull/198",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "sourceReview": "Checked the pull request’s corpus measurement, merge date, patch and regression tests.",
+      "display": {
+        "shortName": "PII-Shield",
+        "oneLine": "Measures the prevalence of unpaired apostrophes in ASQ-PHI to investigate a scanner bug.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 24,
+      "hover": {
+        "reference": "pii-shield/pii-shield · PR #198",
+        "dateKind": "Merged pull request"
+      }
+    },
+    {
+      "id": "redactbench",
+      "name": "RedactBench · RedactGuard local anonymization",
+      "title": "ASQ-PHI importer for the RedactBench medical benchmark suite",
+      "authors": "daniele21",
+      "owner": "daniele21",
+      "category": "Software integration",
+      "status": "Implemented on a public development branch in an open draft pull request",
+      "summary": "The RedactBench development branch adds an opt-in ASQ-PHI importer, scoring profile and offline tests. Its default sample comprises 160 PHI-positive queries and 40 hard negatives.",
+      "methodology": "The importer pins the upstream revision, checks the 1,051-query and 832-positive source counts, preserves the 13 ASQ-PHI categories, and records hashes for deterministic selections. It excludes cases with ambiguous or overlapping spans.",
+      "caveats": [
+        "Pull request #127 remains an open draft. The branch documents the importer and its contract tests. Its runbook reports no live model inference or model benchmark scores.",
+        "The PR description gives an earlier sample size. The linked branch commit, tests and runbook specify 200 cases."
+      ],
+      "sourceLabel": "Medical benchmark runbook at the tested branch revision",
+      "sourceUrl": "https://github.com/daniele21/experiments/blob/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c/experiments/redactguard-local-anonymization/MEDICAL_GOLD_BENCHMARKS.md",
+      "sources": [
+        {
+          "label": "Pinned ASQ-PHI importer",
+          "url": "https://github.com/daniele21/experiments/blob/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c/experiments/redactguard-local-anonymization/src/redact_bench/medical_datasets.py"
+        },
+        {
+          "label": "Medical benchmark runbook",
+          "url": "https://github.com/daniele21/experiments/blob/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c/experiments/redactguard-local-anonymization/MEDICAL_GOLD_BENCHMARKS.md"
+        },
+        {
+          "label": "Dataset tests, including the default ASQ-PHI split",
+          "url": "https://github.com/daniele21/experiments/blob/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c/experiments/redactguard-local-anonymization/tests/test_medical_datasets.py"
+        },
+        {
+          "label": "Open draft pull request #127",
+          "url": "https://github.com/daniele21/experiments/pull/127"
+        }
+      ],
+      "evidenceLocator": "ASQ-PHI section of the medical benchmark runbook and the importer and tests at the same revision",
+      "date": "2026-11-03",
+      "dateLabel": "The draft pull request and the commit testing the 200-case default both date to November 3.",
+      "dateSourceUrl": "https://github.com/daniele21/experiments/commit/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "sourceReview": "Checked the public draft, its branch-head commit, the medical benchmark runbook, the importer and the contract tests.",
+      "display": {
+        "shortName": "RedactBench",
+        "oneLine": "Integrates ASQ-PHI in a development branch with a reproducible 200-query sample.",
+        "typeShort": "Integration"
+      },
+      "artSlot": 25,
+      "hover": {
+        "reference": "daniele21/experiments · PR #127",
+        "dateKind": "Dataset integration commit"
+      }
+    },
+    {
+      "id": "vecshield",
+      "name": "VecShield",
+      "owner": "VecShield",
+      "category": "Evaluation use",
+      "summary": "Evaluated four detector modes on all 1,051 ASQ-PHI queries and used the errors to improve its detector. The benchmark covers 2,973 annotated spans and 219 PHI-free queries.",
+      "methodology": "The large spaCy model with regex and Presidio combined had 0.9018 span recall when any overlap counted and labels were ignored. Its partial-span F1 was 0.6533 when the prediction also needed the PHI label. It marked at least one span as PHI in 46.58% of the 219 PHI-free queries.",
+      "caveats": [
+        "The project used the benchmark’s error cases to revise the detector. The scores describe performance on this development corpus.",
+        "Flagging a query that contains PHI can leave individual identifiers undetected. The published span metrics measure that separately."
+      ],
+      "sourceLabel": "Full-corpus ablation, span metrics and hard-negative results",
+      "sourceUrl": "https://github.com/Vecshield/VecShield/blob/f8d9bd7a27797394522e9798425eef153ae53585/docs/library/benchmarks/asq_phi_ablation.md#L102-L140",
+      "sources": [
+        {
+          "label": "Detector ablation and results by scoring rule",
+          "url": "https://github.com/Vecshield/VecShield/blob/f8d9bd7a27797394522e9798425eef153ae53585/docs/library/benchmarks/asq_phi_ablation.md#L102-L140"
+        },
+        {
+          "label": "Benchmark harness, results and detector changes",
+          "url": "https://github.com/Vecshield/VecShield/blob/f8d9bd7a27797394522e9798425eef153ae53585/benchmarks/asq_phi/README.md#L112-L135"
+        }
+      ],
+      "evidenceLocator": "Results tables for relaxed-span recall, partial-span F1 and PHI-labelled over-redaction on hard negatives",
+      "date": "2026-11-12",
+      "dateLabel": "The original release commit included the benchmark harness and full-corpus results.",
+      "dateSourceUrl": "https://github.com/Vecshield/VecShield/commit/f8d9bd7a27797394522e9798425eef153ae53585",
+      "status": "Public software benchmark and results report",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "sourceReview": "Checked the benchmark report, its full-corpus results tables, data and scoring descriptions, and the harness documentation of detector changes.",
+      "display": {
+        "shortName": "VecShield",
+        "oneLine": "Compared four detector modes and used ASQ-PHI errors to revise its scanner.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 26,
+      "hover": {
+        "reference": "VecShield · full-corpus ablation",
+        "dateKind": "Benchmark release commit"
+      }
+    },
+    {
+      "id": "curaos-guidelines",
+      "name": "Cura-OS agent evaluation and observability guidelines",
+      "owner": "Cura-OS",
+      "category": "Citation or mention",
+      "summary": "The CuraOS example workspace recommends ASQ-PHI or Patient-Zero as a synthetic source for evaluating agents that handle clinical information.",
+      "methodology": "The agent evaluation and observability rule names both datasets in its guidance on selecting evaluation data.",
+      "caveats": [
+        "The guideline recommends a dataset. It supplies no evidence of an ASQ-PHI integration or run."
+      ],
+      "sourceLabel": "Agent evaluation and observability rule, line 49",
+      "sourceUrl": "https://github.com/Cura-OS/curaos-workspace-example/blob/88dedc4ec99728330f9ff2f98b7cb2de2794a344/ai/rules/curaos_agent_eval_obs_rule.md#L49",
+      "sources": [
+        {
+          "label": "Recommendation in the example workspace",
+          "url": "https://github.com/Cura-OS/curaos-workspace-example/blob/88dedc4ec99728330f9ff2f98b7cb2de2794a344/ai/rules/curaos_agent_eval_obs_rule.md#L49"
+        }
+      ],
+      "date": "2026-06-30",
+      "dateLabel": "Dated commit containing the evaluation guideline.",
+      "dateSourceUrl": "https://github.com/Cura-OS/curaos-workspace-example/commit/88dedc4ec99728330f9ff2f98b7cb2de2794a344",
+      "status": "Public project guidelines",
+      "verified": true,
+      "external": true,
+      "sourceReview": "Checked the named recommendation in the evaluation rules and the dated commit.",
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Cura-OS guidelines",
+        "oneLine": "Recommends ASQ-PHI as one option for synthetic clinical agent evaluations.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "naafe-clinical-nlp-assessment",
+      "name": "Abdul Naafe’s clinical NLP internship assessment",
+      "owner": "Abdul Naafe (Deusexmachina17)",
+      "authors": "Abdul Naafe",
+      "category": "Citation or mention",
+      "summary": "An applicant’s supplementary report for a Cotiviti internship assessment cites ASQ-PHI in its discussion of privacy, de-identification and the utility cost of redaction.",
+      "methodology": "The report cites the benchmark in its clinical privacy section. The bibliography identifies the article by its title and PMC accession PMC12926592.",
+      "caveats": [
+        "This is the applicant’s own work. The assessment does not establish company adoption or a benchmark run.",
+        "The bibliography gives the wrong journal. The article appeared in Data in Brief."
+      ],
+      "sourceLabel": "Privacy and PHI section of the applicant’s report",
+      "sourceUrl": "https://github.com/Deusexmachina17/cotiviti-intern-assessment/blob/f3d62f1df08611ff8b1e2273449a041c22d389c1/supplementary/clinical-nlp-report.tex#L974-L980",
+      "sources": [
+        {
+          "label": "ASQ-PHI citation in the supplementary assessment",
+          "url": "https://github.com/Deusexmachina17/cotiviti-intern-assessment/blob/f3d62f1df08611ff8b1e2273449a041c22d389c1/supplementary/clinical-nlp-report.tex#L974-L980"
+        },
+        {
+          "label": "Assessment bibliography, entry asqphi2026",
+          "url": "https://github.com/Deusexmachina17/cotiviti-intern-assessment/blob/f3d62f1df08611ff8b1e2273449a041c22d389c1/supplementary/references.bib"
+        },
+        {
+          "label": "Applicant and assessment context",
+          "url": "https://github.com/Deusexmachina17/cotiviti-intern-assessment/blob/f3d62f1df08611ff8b1e2273449a041c22d389c1/README.md"
+        }
+      ],
+      "date": "2026-08-13",
+      "dateLabel": "Dated commit containing the applicant’s clinical NLP report.",
+      "dateSourceUrl": "https://github.com/Deusexmachina17/cotiviti-intern-assessment/commit/f3d62f1df08611ff8b1e2273449a041c22d389c1",
+      "status": "Public applicant-authored assessment",
+      "verified": true,
+      "external": true,
+      "sourceReview": "Checked the report’s citation, its bibliography and the repository README crediting the applicant.",
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Naafe clinical NLP assessment",
+        "oneLine": "Cites ASQ-PHI in the privacy discussion of an internship assessment.",
+        "typeShort": "Mention"
       }
     }
   ],

@@ -9,6 +9,11 @@ const routes = {'Evaluation use':'evaluation','Software integration':'integratio
 for (const options of [{}, {mobile:true,mobileScale:284/390}]) {
   const markup = transit(records, options);
   assert(!/NaN|undefined/.test(markup), 'Invalid map coordinates or labels');
+  const legend = markup.match(/<g class="(?:mobile|desktop)-map-legend"[^>]*>([\s\S]*?)<\/g>/)?.[1] || '';
+  const keys = [...legend.matchAll(/<path\b[^>]*stroke="([^"]+)"[^>]*\/>\s*<text\b[^>]*>([^<]+)<\/text>/g)];
+  assert.deepEqual(keys.map(([, color, label]) => [color, label]), [
+    ['#365F79', 'Integration'], ['#AA4038', 'Evaluation'], ['#79774C', 'Methodological adaptation']
+  ], 'Legend order and colors must follow the three routes');
   const stations = [...markup.matchAll(/<g\s+data-project="([^"]+)"[^>]*>/g)].map(m => ({
     id: m[1], route: m[0].match(/data-route="([^"]+)"/)?.[1],
     y: Number(m[0].match(/data-y="([^"]+)"/)?.[1])

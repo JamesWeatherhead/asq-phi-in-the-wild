@@ -4,7 +4,21 @@ This log tracks public works that cite the [ASQ-PHI paper](https://doi.org/10.10
 
 ## November 29, 2026
 
-The map now documents **24 external reuse projects**, up from 17 on November 26. Seven projects enter the map in this check, six as evaluations and one as a software integration. All seven had documented reuse by November 26. One published a scored result after that check.
+### Cross-platform follow-up
+
+The expanded search brings the map to **27 external reuse projects**: 22 evaluations or corpus analyses, four software integrations and one methodological adaptation. It found three projects beyond the 24 in the first pass:
+
+| Project | Evidence of reuse |
+| --- | --- |
+| PII-Shield · September 14 | Measured unpaired apostrophes in ASQ-PHI to assess a scanner change. The reported 20% refers to queries containing the punctuation pattern. [Merged pull request](https://github.com/pii-shield/pii-shield/pull/198) |
+| RedactBench · November 3 | Implemented a pinned importer for a default subset of 160 positive queries and 40 hard negatives in a public draft branch. [Versioned runbook](https://github.com/daniele21/experiments/blob/b4a4ced9e54b2d0d0a883c4ac32333b19a0a9f0c/experiments/redactguard-local-anonymization/MEDICAL_GOLD_BENCHMARKS.md) |
+| VecShield · November 12 | Compared four detector configurations on all 1,051 queries and reported how often each flagged the 219 hard negatives. [Scores by configuration](https://github.com/Vecshield/VecShield/blob/f8d9bd7a27797394522e9798425eef153ae53585/docs/library/benchmarks/asq_phi_ablation.md#L102-L140) |
+
+Earlier benchmark artifacts move Guardian Layer to May 22, Outis to October 4 and DeidSharp to October 19. The follow-up verified two additional software archives belonging to existing projects and two additional reference-only records. The scholarly count remains six independent papers or preprints, plus the separate Zurich course report. [Dated evidence, secondary references and search coverage](audit-notes/2026-11-29-deep-search.md)
+
+### First pass
+
+The first pass documented **24 external reuse projects**, up from 17 on November 26. Seven projects enter the map in this check, six as evaluations and one as a software integration. All seven had documented reuse by November 26. One published a scored result after that check.
 
 **New result since November 26.** Ahmetemintek's *Clinical PHI Protection* had saved Presidio predictions by November 24. On November 27 US Central (November 28 UTC), the project published its baseline score. It scored 1,047 of the 1,051 queries after excluding four with unresolved annotations. Strict span-and-label micro-F1 was 0.456, counting only mapped predictions. Presidio flagged 199 of the 219 PHI-free queries. [November 24 predictions](https://github.com/Ahmetemintek/clinical-phi-protection/commit/afbbcc0b9b985aba70c658dc38383543f8b58767) · [November 27 evaluation report](https://github.com/Ahmetemintek/clinical-phi-protection/blob/485ccfa81b2c2a461018f5a50d95008cffb26a69/results/presidio/evaluation_report.md)
 

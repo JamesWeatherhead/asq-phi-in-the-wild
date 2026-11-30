@@ -4,9 +4,9 @@ A calm, source-linked map of research and software reuse of ASQ-PHI.
 
 **[Explore the map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/)** · [Dated research impact log](RESEARCH-IMPACT.md) · [Evidence and methodology](https://jamesweatherhead.github.io/asq-phi-in-the-wild/audit-report.html)
 
-The November 29, 2026 check documents **24 external reuse projects** across 20 evaluations, 3 software integrations and 1 methodological adaptation. The November 26 map contained 17 projects. All seven additions had public evidence of reuse by November 26. One project published new scores on November 27 (US Central). The directory also lists two mention-only records separately. Related papers, repositories and model cards count once per project.
+The November 29, 2026 check documents **27 external reuse projects** across 22 evaluations or corpus analyses, four software integrations and one methodological adaptation. The map listed 17 projects on November 26. Four reference-only records are available in the Projects directory under Mentions. Related papers, repositories, releases and model cards count once per project.
 
-Six independent papers or preprints cite the ASQ-PHI article, and five of them used the dataset. A University of Zurich course report also cites the article and evaluates the dataset. The [research impact log](RESEARCH-IMPACT.md#november-29-2026) links the report and the evidence for all seven additions.
+Six independent papers or preprints cite the ASQ-PHI article, and five used the dataset. A University of Zurich course report also cites the article and evaluates the dataset. The [impact log](RESEARCH-IMPACT.md#november-29-2026) and [cross-platform search report](audit-notes/2026-11-29-deep-search.md) link the primary evidence.
 
 Select a station for its project and sources. Hover or keyboard focus reveals its documented date and reference. Select the ASQ-PHI origin for the original paper, repository and dataset. On phones, the map becomes a taller, scrollable composition with readable names and 44-pixel station targets.
 
