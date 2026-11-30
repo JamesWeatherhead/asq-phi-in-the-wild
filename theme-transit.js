@@ -3,9 +3,23 @@
  * they do not assert that one external project depends on another.
  * Contract: transit(records, { esc, attributes }) -> SVG inner markup.
  */
+function routeType(record) {
+  const category = `${record.category || ''} ${record.display?.typeShort || ''}`.toLowerCase();
+  if (category.includes('adaptation') || category.includes('influence')) return 'adaptation';
+  return category.includes('integration') ? 'integration' : 'evaluation';
+}
+
+function mobileLayout(records) {
+  const counts = {evaluation:0, integration:0, adaptation:0};
+  records.forEach(r => counts[routeType(r)]++);
+  const integrationTop = 70 + counts.adaptation * 75;
+  const evaluationTop = integrationTop + Math.max(0, counts.integration - 1) * 75;
+  const firstY = evaluationTop + Math.max(0, counts.evaluation - 1) * 90;
+  return {integrationTop, evaluationTop, firstY, originY:firstY + 170};
+}
+
 export function mobileMapSize(records) {
-  const evaluations = records.filter(r => !/integration|adaptation|influence/i.test(`${r.category || ''} ${r.display?.typeShort || ''}`)).length;
-  return {width:390, height:560 + Math.max(0,evaluations-1)*90};
+  return {width:390, height:mobileLayout(records).originY + 170};
 }
 
 export function transit(records, h = {}) {
@@ -13,11 +27,7 @@ export function transit(records, h = {}) {
   const attrs = r => h.attributes ? h.attributes(r) : `data-project="${esc(r.id)}" tabindex="0" role="button"`;
   const colors = { evaluation: '#AA4038', integration: '#365F79', adaptation: '#79774C' };
   const groups = { evaluation: [], integration: [], adaptation: [] };
-  records.forEach(r => {
-    const category = `${r.category || ''} ${r.display?.typeShort || ''}`.toLowerCase();
-    const type = (category.includes('adaptation') || category.includes('influence')) ? 'adaptation' : category.includes('integration') ? 'integration' : 'evaluation';
-    groups[type].push(r);
-  });
+  records.forEach(r => groups[routeType(r)].push(r));
   Object.values(groups).forEach(xs => xs.sort((a,b) => (a.date || a.dateMonth || '9999').localeCompare(b.date || b.dateMonth || '9999') || a.id.localeCompare(b.id)));
 
   if (h.mobile) {
@@ -25,21 +35,28 @@ export function transit(records, h = {}) {
     // and every station has a 44 CSS px target, independent of SVG scaling.
     const scale = Math.max(.1, Number(h.mobileScale) || 1);
     const px = n => n / scale;
-    const firstY = 220 + Math.max(0,groups.evaluation.length-1)*90;
-    const originY = firstY + 170;
-    const mobileNames = name => ({
+    const {integrationTop, evaluationTop, firstY, originY} = mobileLayout(records);
+    const mobileNames = {
       'Guardian Layer · Custodian':['Guardian Layer','Custodian'],
       'Browser-local de-identification':['Browser-local','de-identification'],
       'AegisVox · Oracle Health AI':['AegisVox','Oracle Health AI'],
       'Health Transformation Lab':['Health','Transformation Lab'],
       'pii-sanitizer / Scrubber':['pii-sanitizer','/ Scrubber'],
       'Multi-Tier Edge Triage':['Multi-Tier','Edge Triage']
-    }[name] || [name]);
+    };
     const mobileStation = (r,type,x,y) => {
-      const lines = mobileNames(r.display?.shortName || r.name);
+      const name = r.display?.shortName || r.name;
       const baseIntegration = type === 'integration' && y === originY;
-      const tx = baseIntegration ? x : type === 'adaptation' ? 320 : type === 'integration' ? 70 : 156;
       const end = type === 'adaptation';
+      const tx = baseIntegration ? x : end ? 346 : type === 'integration' ? 70 : 138;
+      // Leave room before the outer route on the narrowest phones.
+      const available = ((end ? tx-20 : 378-tx) * scale - 8) / 8.7;
+      const lines = mobileNames[name] || name.split(/\s+/).reduce((lines,word) => {
+        const last = lines.length - 1;
+        if (lines[last] && lines[last].length + word.length + 1 > available) lines.push(word);
+        else lines[last] = [lines[last],word].filter(Boolean).join(' ');
+        return lines;
+      }, ['']);
       const labelWidth = px(Math.max(...lines.map(s=>s.length))*8.1+16);
       const labelX = baseIntegration ? tx-labelWidth/2 : end ? tx-labelWidth+px(8) : tx-px(8);
       const baseline = baseIntegration ? y+px(38) : y+px(lines.length>1?-4:6);
@@ -52,17 +69,17 @@ export function transit(records, h = {}) {
       </g>`;
     };
     const mobileStations = Object.entries(groups).map(([type,xs])=>xs.map((r,i)=>{
-      const x = type==='evaluation'?130:type==='integration'?(i===0?80:40):350;
+      const x = type==='evaluation'?112:type==='integration'?(i===0?80:40):378;
       const y = type==='evaluation'?firstY-i*90:type==='integration'?
-        (xs.length===1?originY:originY-i*(originY-145)/(xs.length-1)):
+        (i===0?originY:integrationTop+(xs.length-1-i)*75):
         70+(xs.length-1-i)*75;
       return mobileStation(r,type,x,y);
     }).join('')).join('');
     return `<g class="transit-network mobile-transit-network" font-family="Arial, Helvetica, sans-serif">
       <g fill="none" stroke-width="${px(5)}" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M195 ${originY} H40 V95" stroke="${colors.integration}" />
-        <path d="M195 ${originY} L130 ${firstY+70} V180" stroke="${colors.evaluation}" />
-        <path d="M195 ${originY} L350 ${firstY+35} V40" stroke="${colors.adaptation}" />
+        <path d="M195 ${originY} H40 V${integrationTop-38}" stroke="${colors.integration}" />
+        <path d="M195 ${originY} L112 ${firstY+70} V${evaluationTop-38}" stroke="${colors.evaluation}" />
+        <path d="M195 ${originY} L378 ${firstY+35} V40" stroke="${colors.adaptation}" />
       </g>
       ${mobileStations}
       <g ${h.attributes?h.attributes({id:'origin',name:'ASQ-PHI'}):'data-project="origin" role="button" tabindex="0"'} class="project-node transit-origin" data-x="195" data-y="${originY}">
@@ -70,6 +87,7 @@ export function transit(records, h = {}) {
         <circle class="transit-hit-target" data-hit-target="origin" cx="195" cy="${originY}" r="${px(22)}" fill="transparent" />
         <circle cx="195" cy="${originY}" r="${px(10)}" fill="#F6F5F0" stroke="#252523" stroke-width="${px(3)}" />
         <circle cx="195" cy="${originY}" r="${px(3.5)}" fill="#252523" />
+        <rect x="${195+px(16)}" y="${originY-px(22)}" width="${px(90)}" height="${px(44)}" fill="transparent" />
         <text class="mobile-origin-label" style="font-size:${px(20)}px" x="${195+px(21)}" y="${originY+px(6)}" font-size="${px(20)}" fill="#252523" font-weight="600" letter-spacing="-.8">ASQ-PHI</text>
       </g>
       <g class="mobile-map-legend" font-size="${px(14)}" fill="#66665F">${[['evaluation','Evaluation'],['integration','Integration'],['adaptation','Methodological adaptation']].map(([type,label],i)=>{
@@ -92,42 +110,22 @@ export function transit(records, h = {}) {
       [580, 130, 556, 137, 'end'],
       [580, 80, 604, 87, 'start']
     ],
-    integration: [[250,610,250,647,'middle'], [170,280,194,287,'start']],
-    adaptation: [[840,350,816,326,'end']]
+    integration: [[250,610,250,647,'middle'], [108,280,132,287,'start']],
+    adaptation: [[894,350,875,331,'end']]
   };
   const fallbackPoint = (i,n,type) => type === 'evaluation'
     ? [580, Math.max(55, 520-i*465/Math.max(1,n-1)), 604, Math.max(62,527-i*465/Math.max(1,n-1)), 'start']
     : type === 'integration'
-      ? [170,560-i*460/Math.max(1,n-1),194,567-i*460/Math.max(1,n-1),'start']
-      : [840,350-i*240/Math.max(1,n-1),816,389-i*240/Math.max(1,n-1),'end'];
-  const wrap = name => {
-    // Preserve familiar project names while keeping unusually long cards quiet.
-    const overrides = {
-      'Guardian Layer · Custodian': ['Guardian Layer', 'Custodian'],
-      'Browser-local de-identification': ['Browser-local', 'de-identification'],
-      'AegisVox · Oracle Health AI': ['AegisVox', 'Oracle Health AI'],
-      'Korean PII dataset': ['Korean PII dataset']
-    };
-    if (overrides[name]) return overrides[name];
-    if (name.length < 25) return [name];
-    const words = name.split(/\s+/), lines = [''];
-    words.forEach(word => {
-      if ((lines[lines.length-1] + ' ' + word).trim().length > 24 && lines.length < 2) lines.push(word);
-      else lines[lines.length-1] += (lines[lines.length-1] ? ' ' : '') + word;
-    });
-    return lines;
-  };
+      ? [108,560-i*460/Math.max(1,n-1),132,565-i*460/Math.max(1,n-1),'start']
+      : [894,350-i*240/Math.max(1,n-1),875,331-i*240/Math.max(1,n-1),'end'];
   const station = (r, point, type) => {
     const [x,y,tx,ty,anchor] = point;
-    const lines = wrap(r.display?.shortName || r.name);
-    const labelWidth = Math.max(...lines.map(s => s.length)) * 10.5 + 16;
-    const labelX = anchor === 'end' ? tx - labelWidth + 8 : anchor === 'middle' ? tx - labelWidth / 2 : tx - 8;
+    const name = r.display?.shortName || r.name;
     return `<g ${attrs(r)} data-route="${type}" class="project-node transit-station" style="cursor:pointer" data-x="${x}" data-y="${y}">
       <title>${esc(r.display?.shortName || r.name)} · ${esc(r.date || r.dateMonth || 'Date unverified')}</title>
-      <rect x="${labelX}" y="${ty-22}" width="${labelWidth}" height="${lines.length*24+8}" fill="transparent" />
-      <circle cx="${x}" cy="${y}" r="16" fill="transparent" />
+      <circle cx="${x}" cy="${y}" r="11" fill="transparent" />
       <circle cx="${x}" cy="${y}" r="7.5" fill="#F6F5F0" stroke="${colors[type]}" stroke-width="3.5" />
-      <text x="${tx}" y="${ty}" text-anchor="${anchor}" fill="#252523" font-size="20" font-weight="450" letter-spacing="-.35">${lines.map((s,i) => `<tspan x="${tx}" dy="${i ? 24 : 0}">${esc(s)}</tspan>`).join('')}</text>
+      <text x="${tx}" y="${ty}" text-anchor="${anchor}" pointer-events="bounding-box" fill="#252523" font-size="19" font-weight="450" letter-spacing="-.35">${esc(name)}</text>
     </g>`;
   };
   if (groups.evaluation.length > points.evaluation.length) {
@@ -137,15 +135,15 @@ export function transit(records, h = {}) {
       const y = 520 - 460*i/(n-1);
       const x = y >= 440 ? y-40 : y >= 360 ? 400 : y >= 180 ? 760-y : 580;
       const right = i%2 === 1;
-      return [x, y, x + (right ? 22 : -22), y + 5, right ? 'start' : 'end'];
+      return [x, y, x + (right ? 29 : -29), y + 5, right ? 'start' : 'end'];
     });
   }
   const stations = Object.entries(groups).map(([type,xs]) => xs.map((r,i) => station(r,points[type][i] || fallbackPoint(i,xs.length,type),type)).join('')).join('');
   return `<g class="transit-network" font-family="Arial, Helvetica, sans-serif">
     <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M500 610 H250 L170 530 V95" stroke="${colors.integration}" />
+      <path d="M500 610 H250 L108 468 V66" stroke="${colors.integration}" />
       <path d="M500 610 V540 L400 440 V360 L580 180 V57" stroke="${colors.evaluation}" />
-      <path d="M500 610 L760 350 H840 V106" stroke="${colors.adaptation}" />
+      <path d="M500 610 L760 350 H894 V106" stroke="${colors.adaptation}" />
     </g>
     ${stations}
     <g ${h.attributes ? h.attributes({id:'origin',name:'ASQ-PHI'}) : 'data-project="origin" role="button" tabindex="0"'} class="project-node transit-origin" style="cursor:pointer" data-x="500" data-y="610">

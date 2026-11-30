@@ -1,5 +1,5 @@
 {
-  "auditDate": "2026-11-26",
+  "auditDate": "2026-11-29",
   "countingRule": "External projects with verified evaluation, integration, or methodological adaptation. Mention-only records are excluded from reuse counts and growth. One project per related artifact family.",
   "projects": [
     {
@@ -941,6 +941,322 @@
       "hover": {
         "reference": "clawdbotatg / austintgriffith (repository accounts)",
         "dateKind": "Public evidence"
+      }
+    },
+    {
+      "id": "agentic-ontogpt",
+      "name": "Agentic OntoGPT",
+      "title": "PII/PHI smoke benchmark",
+      "authors": "YPCC",
+      "owner": "YPCC",
+      "category": "Evaluation use",
+      "status": "Repository benchmark",
+      "summary": "Tested an offline identifier extractor on 50 ASQ-PHI queries alongside a separate 50-example PII benchmark.",
+      "methodology": "The heuristic uses regular expressions and name patterns. On the ASQ-PHI subset it scored F1 of 0.584 with exact value matching and 0.712 with soft matching.",
+      "caveats": [
+        "The results cover 50 queries and the heuristic backend. The optional GPT backend has no score in this run."
+      ],
+      "sourceLabel": "ASQ-PHI and PIIMB results in JSON",
+      "sourceUrl": "https://github.com/YPCC/agentic-ontogpt/blob/7b5d80c0fd045c7dfd372f0ca1a6d1c32a180751/benchmarking/pii/results/smoke_pii_f1.json",
+      "sources": [
+        {
+          "label": "ASQ-PHI and PIIMB results in JSON",
+          "url": "https://github.com/YPCC/agentic-ontogpt/blob/7b5d80c0fd045c7dfd372f0ca1a6d1c32a180751/benchmarking/pii/results/smoke_pii_f1.json"
+        },
+        {
+          "label": "Smoke-test methods and results",
+          "url": "https://github.com/YPCC/agentic-ontogpt/blob/3cbf65a668b52217f5a741eccaccfffc2cab19cd/benchmarking/pii/results/SMOKE_REPORT.md"
+        }
+      ],
+      "evidenceLocator": "ASQ-PHI and PIIMB results in JSON",
+      "date": "2026-08-08",
+      "dateLabel": "The repository committed the scored ASQ-PHI smoke run.",
+      "dateSourceUrl": "https://github.com/YPCC/agentic-ontogpt/commit/7b5d80c0fd045c7dfd372f0ca1a6d1c32a180751",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Agentic OntoGPT",
+        "oneLine": "Tests heuristic identifier extraction on 50 ASQ-PHI queries.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 17,
+      "hover": {
+        "reference": "YPCC/agentic-ontogpt",
+        "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "gliner-12-evaluation",
+      "name": "Medical GLiNER evaluation",
+      "title": "Medical GLiNER over-redaction evaluation",
+      "authors": "Terry-joop",
+      "owner": "Terry-joop",
+      "category": "Evaluation use",
+      "status": "Software benchmark results",
+      "summary": "Compared deterministic masking rules, a medical GLiNER model and their union on all 1,051 ASQ-PHI queries.",
+      "methodology": "The benchmark scored PHI characters and counted predictions on the 219 PHI-free queries. Rules alone flagged 218 of those queries. GLiNER alone and the combined detector each flagged all 219.",
+      "caveats": [
+        "GLiNER was configured to detect eight medical concepts, including diseases and symptoms. ASQ-PHI intentionally leaves these concepts unmarked as PHI."
+      ],
+      "sourceLabel": "Three detector configurations and hard-negative results",
+      "sourceUrl": "https://github.com/Terry-joop/gliner_12_evaluation/blob/d0843a7c74879d0d5b9b36380ae53138f22c16d4/results/asq_phi_external_gold.json",
+      "sources": [
+        {
+          "label": "Three detector configurations and hard-negative results",
+          "url": "https://github.com/Terry-joop/gliner_12_evaluation/blob/d0843a7c74879d0d5b9b36380ae53138f22c16d4/results/asq_phi_external_gold.json"
+        },
+        {
+          "label": "Detector configuration and masking policy",
+          "url": "https://github.com/Terry-joop/gliner_12_evaluation/blob/d0843a7c74879d0d5b9b36380ae53138f22c16d4/README.md"
+        }
+      ],
+      "evidenceLocator": "Three detector configurations and hard-negative results",
+      "date": "2026-08-28",
+      "dateLabel": "The repository added its external gold-standard evaluation and ASQ-PHI results.",
+      "dateSourceUrl": "https://github.com/Terry-joop/gliner_12_evaluation/commit/d0843a7c74879d0d5b9b36380ae53138f22c16d4",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Medical GLiNER evaluation",
+        "oneLine": "Measures over-redaction by rules and medical GLiNER on 1,051 queries.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 18,
+      "hover": {
+        "reference": "Terry-joop/gliner_12_evaluation",
+        "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "shadow-ai-governance",
+      "name": "Shadow AI Governance",
+      "title": "ASQ-PHI preprocessing for a clinical prompt-governance project",
+      "authors": "naxifa",
+      "owner": "naxifa",
+      "category": "Software integration",
+      "status": "Software dataset integration",
+      "summary": "Converted ASQ-PHI queries and annotations into instruction records for clinical PHI extraction. The repository includes the resulting training, validation and test files.",
+      "methodology": "The preprocessing script reads the original query file, maps source labels, shuffles the records using a fixed seed and writes a 70/15/15 split.",
+      "caveats": [
+        "The records include training examples drawn from ASQ-PHI. A score on the project's held-out split would apply to that split."
+      ],
+      "sourceLabel": "ASQ-PHI source, label mapping and split procedure",
+      "sourceUrl": "https://github.com/naxifa/Shadow-AI-Governance/blob/1144f0a935d26516dc80b2c3b080b556defbeb27/src/data/preprocess_clinical.py",
+      "sources": [
+        {
+          "label": "ASQ-PHI source, label mapping and split procedure",
+          "url": "https://github.com/naxifa/Shadow-AI-Governance/blob/1144f0a935d26516dc80b2c3b080b556defbeb27/src/data/preprocess_clinical.py"
+        },
+        {
+          "label": "Commit with the training, validation and test files",
+          "url": "https://github.com/naxifa/Shadow-AI-Governance/commit/1144f0a935d26516dc80b2c3b080b556defbeb27"
+        }
+      ],
+      "evidenceLocator": "ASQ-PHI source, label mapping and split procedure",
+      "date": "2026-09-21",
+      "dateLabel": "The repository committed the ASQ-PHI preprocessor and all three processed splits.",
+      "dateSourceUrl": "https://github.com/naxifa/Shadow-AI-Governance/commit/1144f0a935d26516dc80b2c3b080b556defbeb27",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Shadow AI Governance",
+        "oneLine": "Builds training, validation and test files from ASQ-PHI.",
+        "typeShort": "Integration"
+      },
+      "artSlot": 19,
+      "hover": {
+        "reference": "naxifa/Shadow-AI-Governance",
+        "dateKind": "Dataset integration commit"
+      }
+    },
+    {
+      "id": "phi-deidentification-ivana-li",
+      "name": "Ivana & Li",
+      "title": "Benchmarking LLMs and VLMs for Automated De-Identification of Clinical Text and Medical Images",
+      "authors": "Adnana Ivana and Jiatong Li",
+      "owner": "adnana24i",
+      "category": "Evaluation use",
+      "status": "Public project report and benchmark results",
+      "summary": "Evaluated zero-shot and few-shot Qwen3-0.6B against Microsoft Presidio on all 1,051 ASQ-PHI queries, the text arm of a study that also assessed medical images.",
+      "methodology": "The authors grouped gold annotations into five classes and scored span matches. Using class-aware overlapping spans, recall was 0.285 for zero-shot Qwen, 0.427 for few-shot Qwen and 0.767 for Presidio.",
+      "caveats": [
+        "The image arm used a separate radiograph dataset. Only the text arm used ASQ-PHI."
+      ],
+      "sourceLabel": "Project report, text-track methods and results",
+      "sourceUrl": "https://github.com/adnana24i/PHI_Deidentification/blob/28a3d9f75c2354552c683b5028757b70df09dff6/final_report.pdf",
+      "sources": [
+        {
+          "label": "Project report, text-track methods and results",
+          "url": "https://github.com/adnana24i/PHI_Deidentification/blob/28a3d9f75c2354552c683b5028757b70df09dff6/final_report.pdf"
+        },
+        {
+          "label": "ASQ-PHI strict and overlap scores",
+          "url": "https://github.com/adnana24i/PHI_Deidentification/blob/28a3d9f75c2354552c683b5028757b70df09dff6/results/qwen3-0.6b_overall.csv"
+        },
+        {
+          "label": "Commit with the completed text benchmark",
+          "url": "https://github.com/adnana24i/PHI_Deidentification/commit/0168ec05a0f2a8201a2daa829473a2875bf28f11"
+        }
+      ],
+      "evidenceLocator": "Project report, text-track methods and results",
+      "date": "2026-10-19",
+      "dateLabel": "The completed text track included all three sets of predictions and the scores.",
+      "dateSourceUrl": "https://github.com/adnana24i/PHI_Deidentification/commit/0168ec05a0f2a8201a2daa829473a2875bf28f11",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Ivana & Li",
+        "oneLine": "Compares zero-shot and few-shot Qwen3 with Presidio on all 1,051 queries.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 20,
+      "hover": {
+        "reference": "adnana24i/PHI_Deidentification",
+        "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "clindataforge",
+      "name": "ClinDataForge",
+      "title": "ClinDataForge bilingual PHI method comparison",
+      "authors": "Aurora-GOAT",
+      "owner": "Aurora-GOAT",
+      "category": "Evaluation use",
+      "status": "Software benchmark report",
+      "summary": "Combined 1,051 English ASQ-PHI queries with 320 locally generated Chinese records and compared four masking methods.",
+      "methodology": "The frozen test set contained 456 ASQ-PHI queries and 176 Chinese records. On the ASQ-PHI subset, the combined rules and GLiNER method reported recall of 0.936 and F1 of 0.819.",
+      "caveats": [
+        "The English-subset results cover 456 held-out queries. Overall scores in the report also include Chinese records."
+      ],
+      "sourceLabel": "Four-method comparison and English-only results (section 3)",
+      "sourceUrl": "https://github.com/Aurora-GOAT/ClinDataForge/blob/f2ccd49ac128e3eb17a8d5e1dde722e6ca7108eb/docs/PHI_METHOD_COMPARISON_CN.md",
+      "sources": [
+        {
+          "label": "Four-method comparison and English-only results (section 3)",
+          "url": "https://github.com/Aurora-GOAT/ClinDataForge/blob/f2ccd49ac128e3eb17a8d5e1dde722e6ca7108eb/docs/PHI_METHOD_COMPARISON_CN.md"
+        },
+        {
+          "label": "Bilingual dataset card and split construction",
+          "url": "https://github.com/Aurora-GOAT/ClinDataForge/blob/f2ccd49ac128e3eb17a8d5e1dde722e6ca7108eb/docs/PHI_DATA_CARD_CN.md"
+        }
+      ],
+      "evidenceLocator": "Four-method comparison and English-only results (section 3)",
+      "date": "2026-10-26",
+      "dateLabel": "The public portfolio release included the dataset card, frozen evaluation and results.",
+      "dateSourceUrl": "https://github.com/Aurora-GOAT/ClinDataForge/commit/f2ccd49ac128e3eb17a8d5e1dde722e6ca7108eb",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "ClinDataForge",
+        "oneLine": "Tests four methods on 456 held-out ASQ-PHI queries in a bilingual benchmark.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 21,
+      "hover": {
+        "reference": "Aurora-GOAT/ClinDataForge",
+        "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "knovant-llm-gateway",
+      "name": "Knovant LLM gateway",
+      "title": "LLM gateway as a trust boundary",
+      "authors": "Manikandan Elumalai",
+      "owner": "manikandan-knovant",
+      "category": "Evaluation use",
+      "status": "Public evaluation report and measurement harness",
+      "summary": "Used all 1,051 ASQ-PHI queries to check what two versions of a healthcare LLM gateway passed to a mock upstream provider.",
+      "methodology": "Experiment E11 scored 2,975 occurrences of tagged values. Masking recall rose from 53.9% to 64.6% after the gateway fixes. Both versions masked content in 199 of 219 PHI-free queries.",
+      "caveats": [
+        "Repeated values could contribute multiple occurrences. One annotation could not be matched verbatim. The upstream provider was simulated."
+      ],
+      "sourceLabel": "Experiment E11, ASQ-PHI scoring and before/after results",
+      "sourceUrl": "https://github.com/manikandan-knovant/llm-gateway-trust-boundary-eval/blob/8a72b5beb88ec1ba055d1ecf96c965954424e0cc/additions/05_additions.md#e11--independent-external-benchmark-asq-phi-both-builds-mock-0",
+      "sources": [
+        {
+          "label": "Experiment E11, ASQ-PHI scoring and before/after results",
+          "url": "https://github.com/manikandan-knovant/llm-gateway-trust-boundary-eval/blob/8a72b5beb88ec1ba055d1ecf96c965954424e0cc/additions/05_additions.md#e11--independent-external-benchmark-asq-phi-both-builds-mock-0"
+        },
+        {
+          "label": "Gateway harness, evidence package and attribution",
+          "url": "https://github.com/manikandan-knovant/llm-gateway-trust-boundary-eval/blob/8a72b5beb88ec1ba055d1ecf96c965954424e0cc/README.md"
+        }
+      ],
+      "evidenceLocator": "Experiment E11, ASQ-PHI scoring and before/after results",
+      "date": "2026-11-10",
+      "dateLabel": "The repository published the gateway experiment and its ASQ-PHI results.",
+      "dateSourceUrl": "https://github.com/manikandan-knovant/llm-gateway-trust-boundary-eval/commit/8a72b5beb88ec1ba055d1ecf96c965954424e0cc",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Knovant LLM gateway",
+        "oneLine": "Checks which identifiers reach a mock provider before and after gateway fixes.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 22,
+      "hover": {
+        "reference": "manikandan-knovant/llm-gateway-trust-boundary-eval",
+        "dateKind": "Evaluation commit"
+      }
+    },
+    {
+      "id": "clinical-phi-protection",
+      "name": "Clinical PHI Protection",
+      "title": "Presidio evaluation on ASQ-PHI",
+      "authors": "Ahmetemintek",
+      "owner": "Ahmetemintek",
+      "category": "Evaluation use",
+      "status": "Public software evaluation and error analysis",
+      "summary": "Ran Microsoft Presidio on all 1,051 ASQ-PHI queries. A November 28 UTC report scored the saved predictions and released per-error records.",
+      "methodology": "The evaluation required exact character offsets and a matching standardized label. Across 1,047 eligible queries, precision was 0.425, recall 0.491 and F1 0.456. Presidio returned predictions on 199 of 219 PHI-free queries.",
+      "caveats": [
+        "The authors excluded four records with unresolved annotations and omitted 510 predictions with unmapped labels from the overall precision, recall and F1 calculation."
+      ],
+      "sourceLabel": "Scored Presidio report, exclusions and hard-negative results",
+      "sourceUrl": "https://github.com/Ahmetemintek/clinical-phi-protection/blob/485ccfa81b2c2a461018f5a50d95008cffb26a69/results/presidio/evaluation_report.md",
+      "sources": [
+        {
+          "label": "Scored Presidio report, exclusions and hard-negative results",
+          "url": "https://github.com/Ahmetemintek/clinical-phi-protection/blob/485ccfa81b2c2a461018f5a50d95008cffb26a69/results/presidio/evaluation_report.md"
+        },
+        {
+          "label": "Initial full-corpus prediction run",
+          "url": "https://github.com/Ahmetemintek/clinical-phi-protection/commit/afbbcc0b9b985aba70c658dc38383543f8b58767"
+        },
+        {
+          "label": "November 28 scoring and error files",
+          "url": "https://github.com/Ahmetemintek/clinical-phi-protection/commit/485ccfa81b2c2a461018f5a50d95008cffb26a69"
+        }
+      ],
+      "evidenceLocator": "Scored Presidio report, exclusions and hard-negative results",
+      "date": "2026-11-24",
+      "dateLabel": "The repository committed full-corpus Presidio predictions on November 24. Scoring and error files followed on November 28 UTC.",
+      "dateSourceUrl": "https://github.com/Ahmetemintek/clinical-phi-protection/commit/afbbcc0b9b985aba70c658dc38383543f8b58767",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-11-29",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "Clinical PHI Protection",
+        "oneLine": "Scores Presidio predictions on 1,047 ASQ-PHI queries with resolvable gold labels.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 23,
+      "hover": {
+        "reference": "Ahmetemintek/clinical-phi-protection",
+        "dateKind": "Evaluation commit"
       }
     }
   ],

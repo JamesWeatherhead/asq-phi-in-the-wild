@@ -4,7 +4,9 @@ A calm, source-linked map of research and software reuse of ASQ-PHI.
 
 **[Explore the map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/)** · [Dated research impact log](RESEARCH-IMPACT.md) · [Evidence and methodology](https://jamesweatherhead.github.io/asq-phi-in-the-wild/audit-report.html)
 
-The November 26, 2026 check documents **17 external reuse projects** across 14 evaluations, 2 software integrations and 1 methodological adaptation. The October 23 baseline contained 11 projects. Two mention-only records are listed separately and excluded from reuse counts. Related papers, versions, repositories and model cards are grouped into one project record.
+The November 29, 2026 check documents **24 external reuse projects** across 20 evaluations, 3 software integrations and 1 methodological adaptation. The November 26 map contained 17 projects. All seven additions had public evidence of reuse by November 26. One project published new scores on November 27 (US Central). The directory also lists two mention-only records separately. Related papers, repositories and model cards count once per project.
+
+Six independent papers or preprints cite the ASQ-PHI article, and five of them used the dataset. A University of Zurich course report also cites the article and evaluates the dataset. The [research impact log](RESEARCH-IMPACT.md#november-29-2026) links the report and the evidence for all seven additions.
 
 Select a station for its project and sources. Hover or keyboard focus reveals its documented date and reference. Select the ASQ-PHI origin for the original paper, repository and dataset. On phones, the map becomes a taller, scrollable composition with readable names and 44-pixel station targets.
 
@@ -61,6 +63,6 @@ To suggest a documented use or correction, [open an issue](https://github.com/Ja
 
 ## Audit scope and rights
 
-The map reflects a bounded public-source audit through November 26, 2026. The dated log records search coverage and outstanding leads for each check. Sources may change after review. No benchmark results were independently rerun; scores from different methods should not be ranked as a single leaderboard.
+The map reflects a bounded public-source audit through November 29, 2026. The dated log records search coverage and outstanding leads for each check. Sources may change after review. The map reports each project's published results and scoring method. The reviewers did not rerun the benchmarks.
 
 The website code is MIT licensed. Linked papers, datasets, software, project names and attributed evidence excerpts retain their respective rights and licenses. This record does not imply endorsement by the listed projects.
