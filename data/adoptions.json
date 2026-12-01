@@ -842,8 +842,8 @@
       "verifiedAt": "2026-11-26",
       "countedAsReuse": true,
       "display": {
-        "shortName": "Multi-Tier Edge Triage",
-        "oneLine": "Pairs 832 ASQ-PHI positive queries with 832 length-matched controls.",
+        "shortName": "Google",
+        "oneLine": "Multi-Tier Edge Triage paired 832 ASQ-PHI queries with 832 length-matched, PHI-free controls.",
         "typeShort": "Evaluation"
       },
       "artSlot": 13,
