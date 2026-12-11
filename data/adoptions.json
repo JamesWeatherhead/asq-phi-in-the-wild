@@ -1,5 +1,5 @@
 {
-  "auditDate": "2026-11-29",
+  "auditDate": "2026-12-11",
   "countingRule": "External projects with verified evaluation, integration, or methodological adaptation. Mention-only records are excluded from reuse counts and growth. One project per related artifact family.",
   "projects": [
     {
@@ -746,7 +746,7 @@
       "authors": "Valentin Burkin",
       "owner": "Valentin Burkin",
       "category": "Evaluation use",
-      "status": "arXiv preprint (v1)",
+      "status": "arXiv v1 and a JMIR Medical Informatics submission in open peer review since December 5, 2026.",
       "summary": "Used all 1,051 ASQ-PHI queries in development and final evaluation of a toolkit combining patterns, clinical named-entity recognition and a local language model.",
       "methodology": "Table 3 reports span recall, precision and the proportion of non-PHI text removed. The author also compared configurations using character recall.",
       "caveats": [
@@ -779,6 +779,10 @@
         {
           "label": "Zenodo archive of v1.1.0, publication date October 31",
           "url": "https://zenodo.org/records/23823966"
+        },
+        {
+          "label": "JMIR Preprints record, submission and review status",
+          "url": "https://preprints.jmir.org/preprint/117731"
         }
       ],
       "evidenceLocator": "Methods §3.2; results, Table 3",
@@ -787,7 +791,7 @@
       "dateSourceUrl": "https://github.com/valburkin/DeidSharp/commit/ee4f226115b2a685eb407415c16675713ac5bf4a",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-12-11",
       "countedAsReuse": true,
       "display": {
         "shortName": "DeidSharp",
@@ -801,8 +805,8 @@
       },
       "version": "v1",
       "researchPreprint": true,
-      "sourceReview": "Checked the October 19 results and evaluation protocol, the v1.1.0 release on GitHub and Zenodo, and the preprint’s ASQ-PHI results.",
-      "deduplication": "The package, GitHub evaluation, Zenodo software release and arXiv preprint describe the same toolkit."
+      "sourceReview": "Rechecked the arXiv results and matched the JMIR submission to the same study by its author, toolkit, corpus denominators and reported results.",
+      "deduplication": "The software package, GitHub evaluation, Zenodo archive, arXiv manuscript and JMIR submission describe one project and study."
     },
     {
       "id": "multi-tier-edge-triage",
@@ -1255,15 +1259,16 @@
     {
       "id": "clinical-phi-protection",
       "name": "Clinical PHI Protection",
-      "title": "Presidio evaluation on ASQ-PHI",
+      "title": "Presidio and OBI RoBERTa evaluations on ASQ-PHI",
       "authors": "Ahmetemintek",
       "owner": "Ahmetemintek",
       "category": "Evaluation use",
       "status": "Public software evaluation and error analysis",
-      "summary": "Ran Microsoft Presidio on all 1,051 ASQ-PHI queries. A November 28 UTC report scored the saved predictions and released per-error records.",
-      "methodology": "The evaluation required exact character offsets and a matching standardized label. Across 1,047 eligible queries, precision was 0.425, recall 0.491 and F1 0.456. Presidio returned predictions on 199 of 219 PHI-free queries.",
+      "summary": "Ran Microsoft Presidio and two OBI DeID RoBERTa decoding variants on all 1,051 ASQ-PHI queries. The RoBERTa reports were made public on December 8 US Central (December 9 UTC).",
+      "methodology": "The reports require exact character offsets and a matching standardized label. On 1,047 eligible queries, mapped-label micro-F1 was 0.456 for Presidio, 0.020 for RoBERTa with simple token aggregation and 0.536 with word-level BILOU decoding. Presidio produced predictions on 199 of the 219 hard negatives, and both RoBERTa variants produced predictions on 196.",
       "caveats": [
-        "The authors excluded four records with unresolved annotations and omitted 510 predictions with unmapped labels from the overall precision, recall and F1 calculation."
+        "All three evaluations exclude four records with unresolved gold annotations and omit predictions with unmapped labels from the precision, recall and F1 calculations.",
+        "The word-level variant discards invalid label sequences. The hard-negative counts include predictions with unmapped labels."
       ],
       "sourceLabel": "Scored Presidio report, exclusions and hard-negative results",
       "sourceUrl": "https://github.com/Ahmetemintek/clinical-phi-protection/blob/485ccfa81b2c2a461018f5a50d95008cffb26a69/results/presidio/evaluation_report.md",
@@ -1279,6 +1284,14 @@
         {
           "label": "November 28 scoring and error files",
           "url": "https://github.com/Ahmetemintek/clinical-phi-protection/commit/485ccfa81b2c2a461018f5a50d95008cffb26a69"
+        },
+        {
+          "label": "OBI RoBERTa report with simple token aggregation",
+          "url": "https://github.com/Ahmetemintek/clinical-phi-protection/blob/205691a43e89611eab58eae5d96ce6be001e086b/results/obi_roberta/evaluation_report.md"
+        },
+        {
+          "label": "OBI RoBERTa report with word-level BILOU decoding",
+          "url": "https://github.com/Ahmetemintek/clinical-phi-protection/blob/205691a43e89611eab58eae5d96ce6be001e086b/results/obi_roberta_word_level/evaluation_report.md"
         }
       ],
       "evidenceLocator": "Scored Presidio report, exclusions and hard-negative results",
@@ -1287,18 +1300,20 @@
       "dateSourceUrl": "https://github.com/Ahmetemintek/clinical-phi-protection/commit/afbbcc0b9b985aba70c658dc38383543f8b58767",
       "verified": true,
       "external": true,
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-12-11",
       "countedAsReuse": true,
       "display": {
         "shortName": "Clinical PHI Protection",
-        "oneLine": "Scores Presidio predictions on 1,047 ASQ-PHI queries with resolvable gold labels.",
+        "oneLine": "Compares Presidio and two OBI RoBERTa decoding variants on ASQ-PHI.",
         "typeShort": "Evaluation"
       },
       "artSlot": 23,
       "hover": {
         "reference": "Ahmetemintek/clinical-phi-protection",
         "dateKind": "Evaluation commit"
-      }
+      },
+      "sourceReview": "Reviewed the original Presidio report and the two OBI RoBERTa reports at the December merge.",
+      "deduplication": "The Presidio and RoBERTa runs are evaluations within the same repository and count as one project."
     },
     {
       "id": "pii-shield",
@@ -1516,6 +1531,123 @@
       "display": {
         "shortName": "Naafe clinical NLP assessment",
         "oneLine": "Cites ASQ-PHI in the privacy discussion of an internship assessment.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "papillon-soni",
+      "name": "PAPILLON · Rushit P. Soni",
+      "title": "Inference-Time Privacy Preservation via Hybrid Local–Remote LLM Architecture",
+      "authors": "Rushit P. Soni",
+      "owner": "Rushit P. Soni · Dhirubhai Ambani University M.Tech project",
+      "category": "Evaluation use",
+      "summary": "Extended PAPILLON to test whether clinical queries rewritten by a local model leak PHI when handed off to a remote model. The run manifest identifies all 1,051 ASQ-PHI queries, including 832 with PHI and 219 hard negatives.",
+      "methodology": "The local model rewrites queries before sending them to the remote model. On the 832 PHI-positive queries, the static pipeline reports 3.6% exact PHI-unit leakage (95% CI 2.6–4.6%), 5.2% model-judged PHI-unit leakage and at least one exact leak in 7.2% of queries.",
+      "caveats": [
+        "The table uses the PHI-positive subset for these leakage figures and reports one static-pipeline error. The dataset manifest lists one dropped annotation.",
+        "The project overview gives 3.7% leakage. The run summary specifies the metric, denominator and interval and supplies the 3.6% figure used here.",
+        "The result comes from the student’s public project artifacts. A separate paper for the ASQ-PHI experiment was not verified."
+      ],
+      "sourceLabel": "ASQ-PHI experiment, main run summary",
+      "sourceUrl": "https://github.com/RushitSoni/PAPILLON/blob/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7/runs/main/summary.csv",
+      "sources": [
+        {
+          "label": "Main run summary, exact and model-judged leakage",
+          "url": "https://github.com/RushitSoni/PAPILLON/blob/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7/runs/main/summary.csv"
+        },
+        {
+          "label": "Main run manifest, dataset provenance and models",
+          "url": "https://github.com/RushitSoni/PAPILLON/blob/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7/runs/main/manifest.json"
+        },
+        {
+          "label": "M.Tech project overview and authorship",
+          "url": "https://github.com/RushitSoni/PAPILLON/blob/3edb6ce7e61e84daa829309766f3881ea1c4d0ba/README.md"
+        }
+      ],
+      "date": "2026-12-08",
+      "dateLabel": "Public commit containing the scored run. Its manifest is dated October 23.",
+      "dateSourceUrl": "https://github.com/RushitSoni/PAPILLON/commit/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7",
+      "status": "Public M.Tech project and scored evaluation",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-11",
+      "countedAsReuse": true,
+      "evidenceLocator": "Main run summary, papillon_static row, and manifest dataset and eval_sets fields",
+      "sourceReview": "Checked the scored CSV, dataset manifest, pinned public commit and project overview.",
+      "deduplication": "The student repository, run artifacts and project overview describe one evaluation project.",
+      "display": {
+        "shortName": "PAPILLON · Soni",
+        "oneLine": "Evaluates PHI leakage from clinical prompts rewritten for a remote model.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 27,
+      "hover": {
+        "reference": "Rushit P. Soni · ASQ-PHI results",
+        "dateKind": "Scored evaluation commit"
+      }
+    },
+    {
+      "id": "ai-safety-benchmark-catalog",
+      "name": "AI Safety Benchmark Catalog",
+      "owner": "StrawberryTreea",
+      "summary": "Lists ASQ-PHI under privacy benchmarks and links to the original repository.",
+      "methodology": "The README catalogs named benchmarks and their canonical links.",
+      "caveats": [
+        "The catalog entry documents discovery and attribution. Dataset integration or an evaluation run was not established."
+      ],
+      "date": "2026-10-14",
+      "sourceLabel": "Privacy benchmark table, ASQ-PHI row",
+      "category": "Citation or mention",
+      "sourceUrl": "https://github.com/StrawberryTreea/awesome-ai-safety-benchmark/blob/326ce1714334b1212ab0e42563d5765895b3f182/README.md#L133",
+      "sources": [
+        {
+          "label": "Privacy benchmark table, ASQ-PHI row",
+          "url": "https://github.com/StrawberryTreea/awesome-ai-safety-benchmark/blob/326ce1714334b1212ab0e42563d5765895b3f182/README.md#L133"
+        }
+      ],
+      "dateLabel": "Dated public commit containing the catalog entry.",
+      "dateSourceUrl": "https://github.com/StrawberryTreea/awesome-ai-safety-benchmark/commit/326ce1714334b1212ab0e42563d5765895b3f182",
+      "status": "Public catalog entry",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-11",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "AI Safety Benchmark Catalog",
+        "oneLine": "Lists ASQ-PHI in a privacy benchmark catalog.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "benchmark-explorer-asqphi",
+      "name": "Benchmark Explorer",
+      "owner": "Luka Hobor",
+      "summary": "Indexes ASQ-PHI as benchmark metadata and links to the Data in Brief article DOI.",
+      "methodology": "The public JSON stores the benchmark description, metadata, DOI and import provenance.",
+      "caveats": [
+        "The catalog record documents metadata reuse. An import of query data or an evaluation run was not established.",
+        "The JSON includes a legacy import date. The October 23 public commit establishes the dated appearance used here."
+      ],
+      "date": "2026-10-23",
+      "sourceLabel": "ASQ-PHI benchmark metadata record",
+      "category": "Citation or mention",
+      "sourceUrl": "https://github.com/LukaHobor/benchmark_explorer/blob/d2ededd75f88a89c00049b389defaa995a4a04a8/pipeline/data/benchmarks/asqphi.json",
+      "sources": [
+        {
+          "label": "ASQ-PHI benchmark metadata record",
+          "url": "https://github.com/LukaHobor/benchmark_explorer/blob/d2ededd75f88a89c00049b389defaa995a4a04a8/pipeline/data/benchmarks/asqphi.json"
+        }
+      ],
+      "dateLabel": "Dated public commit containing the catalog entry.",
+      "dateSourceUrl": "https://github.com/LukaHobor/benchmark_explorer/commit/d2ededd75f88a89c00049b389defaa995a4a04a8",
+      "status": "Public catalog entry",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-11",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Benchmark Explorer",
+        "oneLine": "Indexes ASQ-PHI and the article DOI in a public benchmark catalog.",
         "typeShort": "Mention"
       }
     }

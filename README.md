@@ -4,9 +4,9 @@ A calm, source-linked map of research and software reuse of ASQ-PHI.
 
 **[Explore the map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/)** · [Dated research impact log](RESEARCH-IMPACT.md) · [Evidence and methodology](https://jamesweatherhead.github.io/asq-phi-in-the-wild/audit-report.html)
 
-The November 29, 2026 check documents **27 external reuse projects** across 22 evaluations or corpus analyses, four software integrations and one methodological adaptation. The map listed 17 projects on November 26. Four reference-only records are available in the Projects directory under Mentions. Related papers, repositories, releases and model cards count once per project.
+The December 11, 2026 check documents **28 external reuse projects** across 23 evaluations or corpus analyses, four software integrations and one methodological adaptation. The November 29 check recorded 27. Six reference-only records are available in the Projects directory under Mentions. Related papers, repositories, releases and model cards count once per project.
 
-Six independent papers or preprints cite the ASQ-PHI article, and five used the dataset. A University of Zurich course report also cites the article and evaluates the dataset. The [impact log](RESEARCH-IMPACT.md#november-29-2026) and [cross-platform search report](audit-notes/2026-11-29-deep-search.md) link the primary evidence.
+Six independent papers or preprints cite the ASQ-PHI article, and five used the dataset. A University of Zurich course report also cites the article and evaluates the dataset. The [impact log](RESEARCH-IMPACT.md#december-11-2026) and [cross-platform search report](audit-notes/2026-11-29-deep-search.md) link the primary evidence.
 
 Select a station for its project and sources. Hover or keyboard focus reveals its documented date and reference. Select the ASQ-PHI origin for the original paper, repository and dataset. On phones, the map becomes a taller, scrollable composition with readable names and 44-pixel station targets.
 
@@ -63,6 +63,6 @@ To suggest a documented use or correction, [open an issue](https://github.com/Ja
 
 ## Audit scope and rights
 
-The map reflects a bounded public-source audit through November 29, 2026. The dated log records search coverage and outstanding leads for each check. Sources may change after review. The map reports each project's published results and scoring method. The reviewers did not rerun the benchmarks.
+The map reflects a bounded public-source audit through December 11, 2026. The dated log records search coverage and outstanding leads for each check. Sources may change after review. The map reports each project's published results and scoring method. The reviewers did not rerun the benchmarks.
 
 The website code is MIT licensed. Linked papers, datasets, software, project names and attributed evidence excerpts retain their respective rights and licenses. This record does not imply endorsement by the listed projects.

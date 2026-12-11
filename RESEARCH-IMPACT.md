@@ -2,6 +2,21 @@
 
 This log tracks public works that cite the [ASQ-PHI paper](https://doi.org/10.1016/j.dib.2026.112586) and projects that use its [dataset](https://doi.org/10.17632/csz5dzp7nx.1). A paper citation requires an identifiable reference to the *Data in Brief* article. A dataset DOI, a code reference or the name “ASQ-PHI” alone does not establish a scholarly citation. The [reuse map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/) groups related versions, papers, code and model cards into one external project.
 
+## December 11, 2026
+
+The map now documents **28 external reuse projects** across 23 evaluations or corpus analyses, four software integrations and one methodological adaptation. The November 29 audit counted 27. The Projects directory also lists six reference-only entries.
+
+| What changed | Evidence |
+| --- | --- |
+| **PAPILLON extension · new evaluation** | Rushit P. Soni’s M.Tech project at Dhirubhai Ambani University published an ASQ-PHI run on December 8. The manifest records all 1,051 queries. In the main results table for the 832 PHI-positive queries, the static pipeline reports 3.6% exact PHI-unit leakage (95% CI 2.6–4.6%) and 5.2% as judged by a model. The public overview gives 3.7% without specifying the scoring detail, so the map uses the saved, labeled results table. [Results](https://github.com/RushitSoni/PAPILLON/blob/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7/runs/main/summary.csv) · [Run manifest](https://github.com/RushitSoni/PAPILLON/blob/e130b93bf4eee8fc2305de33b07b1bb4a0ee8da7/runs/main/manifest.json) |
+| **Clinical PHI Protection · additional results** | The project added two OBI DeID RoBERTa evaluations on December 8 US Central (December 9 UTC). For mapped predictions on 1,047 eligible queries, exact span-and-label micro-F1 was 0.020 with simple token aggregation and 0.536 with word-level BILOU decoding. The original Presidio run reported 0.456 using the same scoring rules. [Simple aggregation](https://github.com/Ahmetemintek/clinical-phi-protection/blob/205691a43e89611eab58eae5d96ce6be001e086b/results/obi_roberta/evaluation_report.md) · [Word-level decoding](https://github.com/Ahmetemintek/clinical-phi-protection/blob/205691a43e89611eab58eae5d96ce6be001e086b/results/obi_roberta_word_level/evaluation_report.md) |
+| **DeidSharp · review status** | Valentin Burkin’s existing study was submitted to JMIR Medical Informatics on November 27 and entered open peer review on December 5. The arXiv and JMIR versions count as one study. [JMIR submission](https://preprints.jmir.org/preprint/117731) · [arXiv manuscript](https://arxiv.org/html/2611.12709v1) |
+| **Two catalog references** | The AI Safety Benchmark Catalog links to the benchmark repository. Benchmark Explorer indexes its description and article DOI. Neither source establishes a dataset import or benchmark run. [Benchmark catalog](https://github.com/StrawberryTreea/awesome-ai-safety-benchmark/blob/326ce1714334b1212ab0e42563d5765895b3f182/README.md#L133) · [Benchmark Explorer record](https://github.com/LukaHobor/benchmark_explorer/blob/d2ededd75f88a89c00049b389defaa995a4a04a8/pipeline/data/benchmarks/asqphi.json) |
+
+**Scholarly citations.** The count remains six independently authored papers or preprints citing the article, five with dataset reuse, plus the separately tracked Zurich course report. Guardian Layer and AegisVox are still listed in the ML4H archival Proceedings Track, with proceedings publication unverified at this check. [ML4H accepted papers](https://ml4h.ahli.cc/attend/accepted-papers/)
+
+**Search coverage.** This follow-up checked the benchmark name and its variants, both DOIs and the dataset filename across public web and literature search, citation indexes, GitHub code and repository searches, and the Hugging Face Hub. [OpenAlex’s citation list](https://api.openalex.org/works?filter=cites:W7128588181) includes both versions of the Burkin study and omits at least one independently verified citation. The audit counts distinct documented works and does not rerun the evaluations.
+
 ## November 29, 2026
 
 ### Cross-platform follow-up
