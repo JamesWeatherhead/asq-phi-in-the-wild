@@ -1,5 +1,5 @@
 {
-  "auditDate": "2026-12-11",
+  "auditDate": "2026-12-17",
   "countingRule": "External projects with verified evaluation, integration, or methodological adaptation. Mention-only records are excluded from reuse counts and growth. One project per related artifact family.",
   "projects": [
     {
@@ -1648,6 +1648,152 @@
       "display": {
         "shortName": "Benchmark Explorer",
         "oneLine": "Indexes ASQ-PHI and the article DOI in a public benchmark catalog.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "localscrub",
+      "name": "LocalScrub",
+      "owner": "valbarov",
+      "date": "2026-12-15",
+      "category": "Evaluation use",
+      "summary": "The team inspected misses on ASQ-PHI to improve redaction rules, then compared the old and revised rules on all 1,051 queries.",
+      "methodology": "A match requires coverage of every character in a labeled span, regardless of predicted type. With named entity recognition, coverage rose from 2,657 to 2,740 of 2,973 spans (89.4% to 92.2%). Both versions redacted text in 15 of 219 PHI-free queries.",
+      "caveats": [
+        "The developers used ASQ-PHI during tuning. These are development results, not an independent holdout estimate.",
+        "Of 233 incomplete spans, 177 retained only a title or separator. Incomplete coverage does not always mean that identifying information remained.",
+        "The authors caution against comparing these figures directly with the original Amazon baseline because its span matching rule is unspecified."
+      ],
+      "sourceLabel": "ASQ-PHI results and error analysis",
+      "sourceUrl": "https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L396-L415",
+      "sources": [
+        {
+          "label": "ASQ-PHI results and error analysis",
+          "url": "https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L396-L415"
+        },
+        {
+          "label": "Development exposure and scoring definition",
+          "url": "https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L332-L355"
+        },
+        {
+          "label": "Dataset loader, article citation and quote normalization",
+          "url": "https://github.com/valbarov/localscrub/blob/86856539215e8802ce33ae34bdc4df947f3fb3b1/src/localscrub/corpus/asqphi.py#L1-L74"
+        }
+      ],
+      "dateLabel": "Commit documenting this evidence",
+      "dateSourceUrl": "https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md",
+      "status": "Public benchmark results",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-17",
+      "countedAsReuse": true,
+      "display": {
+        "shortName": "LocalScrub",
+        "oneLine": "Used missed identifiers to refine rules and retested all 1,051 queries.",
+        "typeShort": "Evaluation"
+      },
+      "artSlot": 28,
+      "hover": {
+        "reference": "LocalScrub 0.4.2 · redaction recall",
+        "dateKind": "Results commit"
+      },
+      "evidenceLocator": "Stage-1 label rules, design and ASQ-PHI table",
+      "sourceReview": "Checked the corpus loader, scoring definition, results and limitations.",
+      "deduplication": "One project includes the loader, rule changes and benchmark results."
+    },
+    {
+      "id": "note-deid",
+      "name": "Note-deid",
+      "owner": "sinaghadermarzi",
+      "date": "2026-09-14",
+      "category": "Citation or mention",
+      "summary": "Lists ASQ-PHI as an auxiliary dataset for short clinical queries.",
+      "methodology": "The inventory describes the label format, query count and a planned loader.",
+      "caveats": [
+        "No corresponding implementation or results were found in the reviewed source tree."
+      ],
+      "sourceLabel": "Dataset inventory, planned loader column",
+      "sourceUrl": "https://github.com/sinaghadermarzi/note-deid/blob/d8db3b43d2c13cb45058cc1273e166f23f80cbf3/docs/datasets.md#L17",
+      "sources": [
+        {
+          "label": "Dataset inventory, planned loader column",
+          "url": "https://github.com/sinaghadermarzi/note-deid/blob/d8db3b43d2c13cb45058cc1273e166f23f80cbf3/docs/datasets.md#L17"
+        }
+      ],
+      "dateLabel": "Commit documenting this evidence",
+      "dateSourceUrl": "https://github.com/sinaghadermarzi/note-deid/blob/d8db3b43d2c13cb45058cc1273e166f23f80cbf3/docs/datasets.md",
+      "status": "Public reference",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-17",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Note-deid",
+        "oneLine": "Lists ASQ-PHI as an auxiliary dataset with a planned loader.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "benchmark-radar",
+      "name": "Benchmark Radar",
+      "owner": "Benchmark Radar",
+      "date": "2026-08-15",
+      "category": "Citation or mention",
+      "summary": "Catalogs the ASQ-PHI repository and describes its synthetic queries.",
+      "methodology": "The entry links to the repository and records discovery through GitHub.",
+      "caveats": [
+        "The radar score is catalog metadata. The entry reports no detector test."
+      ],
+      "sourceLabel": "GitHub catalog snapshot",
+      "sourceUrl": "https://benchmark-radar.org/records/github/jamesweatherhead/asq-phi/",
+      "sources": [
+        {
+          "label": "GitHub catalog snapshot",
+          "url": "https://benchmark-radar.org/records/github/jamesweatherhead/asq-phi/"
+        }
+      ],
+      "dateLabel": "Catalog snapshot date",
+      "dateSourceUrl": "https://benchmark-radar.org/records/github/jamesweatherhead/asq-phi/",
+      "status": "Public reference",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-17",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Benchmark Radar",
+        "oneLine": "Indexes the ASQ-PHI repository in a benchmark catalog.",
+        "typeShort": "Mention"
+      }
+    },
+    {
+      "id": "ypcc-medical-data",
+      "name": "Medical Data · YPCC",
+      "owner": "YPCC",
+      "date": "2026-08-09",
+      "category": "Citation or mention",
+      "summary": "Recommends ASQ-PHI for over-redaction testing and links to Mendeley Data.",
+      "methodology": "The resource list describes access, licensing and the task.",
+      "caveats": [
+        "This listing adds no evaluation. The map already counts YPCC’s separate Agentic OntoGPT evaluation."
+      ],
+      "sourceLabel": "Named entity recognition dataset list",
+      "sourceUrl": "https://github.com/YPCC/medical-data/blob/03d46b243518f731c1245d34d607c93f265a2f6f/datasets/biomedical-nlp/named-entity-recognition.md#L84",
+      "sources": [
+        {
+          "label": "Named entity recognition dataset list",
+          "url": "https://github.com/YPCC/medical-data/blob/03d46b243518f731c1245d34d607c93f265a2f6f/datasets/biomedical-nlp/named-entity-recognition.md#L84"
+        }
+      ],
+      "dateLabel": "Commit documenting this evidence",
+      "dateSourceUrl": "https://github.com/YPCC/medical-data/blob/03d46b243518f731c1245d34d607c93f265a2f6f/datasets/biomedical-nlp/named-entity-recognition.md",
+      "status": "Public reference",
+      "verified": true,
+      "external": true,
+      "verifiedAt": "2026-12-17",
+      "countedAsReuse": false,
+      "display": {
+        "shortName": "Medical Data · YPCC",
+        "oneLine": "Links to the dataset for over-redaction testing.",
         "typeShort": "Mention"
       }
     }

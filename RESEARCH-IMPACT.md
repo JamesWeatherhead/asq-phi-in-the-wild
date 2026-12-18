@@ -2,6 +2,18 @@
 
 This log tracks public works that cite the [ASQ-PHI paper](https://doi.org/10.1016/j.dib.2026.112586) and projects that use its [dataset](https://doi.org/10.17632/csz5dzp7nx.1). A paper citation requires an identifiable reference to the *Data in Brief* article. A dataset DOI, a code reference or the name “ASQ-PHI” alone does not establish a scholarly citation. The [reuse map](https://jamesweatherhead.github.io/asq-phi-in-the-wild/) groups related versions, papers, code and model cards into one external project.
 
+## December 17, 2026
+
+**29 external projects** now document reuse, up from 28 on December 11. The map includes 24 evaluations or corpus analyses, four integrations and one methodological adaptation. Nine other records document references only.
+
+**LocalScrub** used missed spans in ASQ-PHI to refine its rules. Its December 15 [results](https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L396-L415) cover all 1,051 queries. With named entity recognition, full coverage rose from 2,657 to 2,740 of 2,973 labeled spans. Both versions redacted text in 15 of the 219 hard negatives. The authors [describe their tuning and scoring](https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L332-L355). They used the benchmark in development, so these figures do not estimate performance on unseen data. The [loader](https://github.com/valbarov/localscrub/blob/86856539215e8802ce33ae34bdc4df947f3fb3b1/src/localscrub/corpus/asqphi.py#L1-L74) cites the article. This software reference adds no scholarly paper.
+
+**Three earlier listings** surfaced in this check. [YPCC’s resource list](https://github.com/YPCC/medical-data/blob/03d46b243518f731c1245d34d607c93f265a2f6f/datasets/biomedical-nlp/named-entity-recognition.md#L84) links to Mendeley, [Benchmark Radar](https://benchmark-radar.org/records/github/jamesweatherhead/asq-phi/) indexes the repository and [Note-deid](https://github.com/sinaghadermarzi/note-deid/blob/d8db3b43d2c13cb45058cc1273e166f23f80cbf3/docs/datasets.md#L17) lists a planned loader. None documents an additional run or implemented integration.
+
+**Citation check.** The [six previously verified scholarly works](#scholarly-citations) remain the supported count, five with reuse, plus the separate Zurich course report. [OpenAlex](https://api.openalex.org/works?filter=cites:W7128588181) returned six records including two versions of Burkin’s work. [Semantic Scholar](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.dib.2026.112586/citations?fields=title) supplied the Guardian Layer citation missing from that list. [Google Scholar](https://scholar.google.com/citations?user=_UTRA1YAAAAJ&hl=en) displayed six citations for ASQ-PHI. Its individual citing results were inaccessible, so the matching count alone cannot establish identical coverage.
+
+**Scope.** Searches covered the benchmark name, spelling variants and DOI identifiers across web results, GitHub code, commits, issues, pull requests and READMEs, plus Hugging Face full text, Europe PMC, Crossref, DataCite and Zenodo. GitHub rate-limited part of the unhyphenated code search. This update verifies the new records and retains earlier review dates for the others. No benchmark was rerun.
+
 ## December 11, 2026
 
 The map now documents **28 external reuse projects** across 23 evaluations or corpus analyses, four software integrations and one methodological adaptation. The November 29 audit counted 27. The Projects directory also lists six reference-only entries.
