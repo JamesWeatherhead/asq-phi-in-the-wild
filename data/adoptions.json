@@ -1661,8 +1661,7 @@
       "methodology": "A match requires coverage of every character in a labeled span, regardless of predicted type. With named entity recognition, coverage rose from 2,657 to 2,740 of 2,973 spans (89.4% to 92.2%). Both versions redacted text in 15 of 219 PHI-free queries.",
       "caveats": [
         "The developers used ASQ-PHI during tuning. These are development results, not an independent holdout estimate.",
-        "Of 233 incomplete spans, 177 retained only a title or separator. Incomplete coverage does not always mean that identifying information remained.",
-        "The authors caution against comparing these figures directly with the original Amazon baseline because its span matching rule is unspecified."
+        "Of 233 incomplete spans, 177 retained only a title or separator. Incomplete coverage does not always mean that identifying information remained."
       ],
       "sourceLabel": "ASQ-PHI results and error analysis",
       "sourceUrl": "https://github.com/valbarov/localscrub/blob/cbc98a57273691ef162c2b4b724f6765bf746e7e/docs/results.md#L396-L415",
